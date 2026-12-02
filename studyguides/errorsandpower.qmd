@@ -1,0 +1,1295 @@
+---
+title: Errors and power in hypothesis testing
+author: tdhc
+abstract-title: Summary
+abstract: Hellow 
+categories:
+  - Statistics
+  - Probability
+image: FiguresPNG/hypothesistesting-image.png
+filters:
+  - shinylive
+draft: true
+---
+
+```{r, setup, include = FALSE}
+library("webexercises")
+```
+
+*Before reading this guide, it is strongly recommended that you read [Guide: Introduction to hypothesis testing](introtoprobability.qmd).*
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<table><tr><td style="vertical-align: middle"><strong>Narration of study guide:</strong>&nbsp;&nbsp;</td><td><audio controls><source src="./Narrations/hypothesistesting.mp3" type="audio/mpeg">Your browser does not support the audio element.</audio></tr></table>
+```
+
+:::
+
+# What is a hypothesis test? {-}
+
+Statistics is the science of collecting, organizing and interpreting data. Making statements about characteristics of entire populations is important in statistics, as it gives a complete picture of the data. However, in real life, taking data from the entire population is incredibly difficult and could be impossible; for instance, could you imagine trying to co-ordinate the entire population of the world to measure their height?
+
+Instead, statisticians take **samples** of data and use tools to potentially extend an observation to the entire population. This leads to the idea of a **hypothesis test**, one of the most important and most useful tools in statistics. Hypothesis tests help you to use data from a sample to test whether or not it is reasonable to believe a certain statistical characteristic is true for a whole population.
+
+For example, the flagship branch of Cantor's Confectionery have $50$ customers on average one week. Can they say that their daily average customers has now probably increased compared to their previous average of $45$ per day? This is the sort of scenario that a hypothesis test can assess; trying to infer a statistical characteristic from a sample size. Hypothesis testing is therefore used extensively in any field that requires statistical analysis, such as biology and ecology, psychology and neuroscience, geography, sociology, and even in medicine.
+
+This guide will introduce the idea of a hypothesis test. First, the null and alternative hypotheses are introduced. Then, a list of tests is introduced to assess certain statistical qualities such as mean and variance. The level of confidence required to make a conclusion from the test is introduced via statistical significance, and the equivalent ideas of critical and $p$-values are demonstrated and a fully worked example is given.
+
+It's important to say that this guide is intended to be an overview as to how hypothesis testing works, rather than exploring the particular details of each hypothesis test. For more on this, see our associated guides.
+
+# Setting up a hypothesis test
+
+::: {.callout-note}
+
+## Hypothesis, hypothesis test
+
+A **statistical hypothesis** (shortened to **hypothesis** in this guide) is a statement showing an idea, or something that could possibly be true, about the whole of a particular data set. 
+
+A **hypothesis test** allows you to say, with a defined level of certainty, whether or not a hypothesis can be **rejected**. This determines whether there is enough statistical evidence to show that the original hypothesis is unlikely to be true.
+
+:::
+
+Generally speaking, when you define hypotheses in statistics, they follow a very specific format, and refer to the *entire population* being studied.
+
+- **Null hypothesis ($H_0$):** This hypothesis represents the 'status quo' or no effect. It is always a statement of equality.
+
+- **Alternative hypothesis ($H_1$):** This is the hypothesis that you are trying to test. It is always a statement of **inequality**. 
+
+    Depending on the question, the alternative hypothesis $H_1$ can either be **one-tailed** or **two-tailed**:
+
+    - One-tailed means you are you are testing whether the characteristic has increased or decreased. 
+    - Two-tailed means you are testing whether the tested characteristic is equal to the comparative characteristic or not.
+
+Here's some examples of hypotheses that require testing. In these examples, the Greek letter $\mu$ (mu) is used for the **population mean**; see [Guide: Expected value, variance, standard deviation](expectedvariance.qmd) for more. 
+
+:::: {.callout-note appearance="simple"}
+
+## Example 1
+
+Cantor's Confectionery wants to determine whether their waiting times in their corporate headquarters are longer than their target of $15$ minutes per person.
+
+You can set up a hypothesis test to evaluate this claim.
+
+**Null hypothesis ($H_0$)**: The average waiting time is equal to the target waiting time of $15$ minutes. (Remember that the null hypothesis is always statement of equality!)
+
+**Alternative hypothesis ($H_1$)**: The average waiting time is longer than the target waiting time of $15$ minutes.
+
+So the null hypothesis is $H_0: \mu=15$ and the alternative hypothesis is $H_1: \mu > 15$. This is a one-tailed alternative hypothesis.
+
+::: {.content-visible when-format="html" .callout-video}
+
+{{< video https://youtu.be/2tHJXTtCLqc aspect-ratio="16x9">}}
+
+<!-- ::: {.callout-tip collapse="true"} -->
+<!-- ## Full transcript -->
+
+<!-- So, this example shows how to complete the square for the quadratic expression $$x^2+4x+9$$ -->
+
+<!-- Now, the aim is to rewrite this expression in the form $$(x+p)^2+q$$ where $p$ and $q$ are numbers. -->
+
+<!-- So, to do this, you need to start from the general form $(x+p)^2+q$ and expand the brackets to get $x^2+2px+p^2+q$. -->
+
+<!-- Now you need to compare this with the original expression $x^2+4x+9$. -->
+
+<!-- The coefficients of both expressions need to match for the expressions to be equal to each other. -->
+
+<!-- So, start by comparing the $x$ terms. In the expanded form, the coefficient on $x$ is $2p$, and in the original expression the coefficient on $x$ is $4$, so $p$ must be $2$. -->
+
+<!-- Now you need to compare the constant terms. In the expanded form, the constant term is $p^2+q$, and in the original expression the constant term is $9$. -->
+
+<!-- So, this means that for $p^2+q$ to be equal to $9$, you can substitute in $p=2$ and rearrange to get $q=5$. -->
+
+<!-- Using these values for $p$ and $q$, the quadratic can be rewritten in the completed square form as $$(x+2)^2+5$$ -->
+
+<!-- And you can check if your answer is correct by expanding $(x+2)^2+5$ to get $x^2+4x+4+5$, which gives $x^2+4x+9$ which is the original quadratic. -->
+
+<!-- Now, the name “completing the square” comes from a geometric idea. The term $x^2$ can be seen as the area of a square with side length $x$, the term $4x$ can be seen as four thin strips placed alongside the sides of this square, and the number $9$ can be seen as the area of a smaller square with side length $3$. -->
+
+<!-- Rearranging these parts forms a larger square of side length $x+2$, with an extra piece with an area of $5$. -->
+
+<!-- This corresponds to the expression $(x+2)^2+5$, and it explains why the method is called “completing the square”. -->
+<!-- ::: -->
+
+:::
+
+::: {.content-hidden when-format="html"}
+
+:::{.callout-tip}
+
+**Watch on YouTube:**
+
+https://youtu.be/2tHJXTtCLqc (Introduction to hypothesis testing - Example 1 | STARMAST)
+
+<!-- A full transcript is available on the -->
+<!-- [STARMAST website](https://starmast.org/studyguides/completingthesquare.html) under Example 1. -->
+
+:::
+
+:::
+
+::::
+
+
+::: {.callout-note appearance="simple"}
+
+## Example 2
+
+**Context**: Cantor's Confectionery wants to determine if a new sweet production method produces different average approval scores compared to their traditional method.
+
+**Null hypothesis ($H_0$)**: The mean approval score for the new method $n$ is equal to the mean approval score for the traditional method $t$. So the null hypothesis is $H_0:\mu_n=\mu_t$.
+
+**Alternative hypothesis ($H_1$)**: The mean approval score for the new method $n$ is not equal to the mean approval score for the traditional method, indicating a difference in performance. So the alternative hypothesis here is $H_1: \mu_n\neq \mu_t$
+
+:::
+
+
+::: {.callout-note appearance="simple"}
+
+## Example 3
+
+**Context**: Cantor's Confectionery wants to test if the proportion $P$ of defective products produced is lower than last year's average of $2\%$.
+
+**Null hypothesis ($H_0$)**: Here, the proportion would be equal to $2\%$; which means your null hypothesis is $H_0: P=0.02$.
+
+**Alternative hypothesis ($H_1$)**: The hypothesis that you want to test is that the proportion of defective products is less than $2\%$; so your alternative hypothesis should be $H_1: P<0.02$.
+
+:::
+
+# Test selection and statistic calculation
+
+::: {.content-visible when-format="html"}
+
+Choosing the appropriate test statistic is really important because they all have different inputs depending on the data you have available to you. You can use this interactive flow chart of which test statistic you would want to use in whichever situation! Once you have found the test you want to use, you can refer to their relevant guide to make sure you are doing the correct calculations.
+
+```{shinylive-r}
+#| standalone: true
+#| viewerHeight: 340
+library(shiny)
+library(bslib)
+
+# Define the decision tree structure (removed don't know options)
+decision_tree <- list(
+  question = "Are you comparing means in your hypothesis test μ?",
+  yes = list(
+    question = "Do you have one sample or two? Click yes for one, no for two.",
+    yes = list(
+      question = "Brilliant, one sample. Do you know the population standard deviation σ?",
+      yes = list(
+        result = "You should use a Z-test."
+      ),
+      no = list(
+        question = "Ok, so you don't know σ. Is your sample size n > 30?",
+          yes = list(
+            result = "You should use a Z-test."
+          ),
+          no = list(
+            result = "You should use a t-test."
+          )
+        )
+      ),
+    no = list(
+      question = "Ok, so you have two samples. Are they independent or are they paired? Click yes for independent, no for paired.",
+      yes = list(
+        question = "Ok, your two samples are independent. Do you know the population standard deviation σ for both samples?",
+      yes = list(
+        result = "You should use a Z-test."
+      ),
+      no = list(
+        question = "Ok, so you don't know σ for both samples. Is your sample size n > 30?",
+          yes = list(
+            result = "You should use a two-sample Z-test."
+          ),
+          no = list(
+            result = "You should use a two-sample t-test."
+          )
+        )
+      ),
+      no = list(
+        result = "You should use a paired t-test."
+      )
+    )
+  ),
+  no = list(
+    question = "Are you testing for variance?",
+    yes = list(
+      result = "You should use an F-test for variance."
+      ),
+    no = list(
+      question = "Are you testing for goodness of fit?",
+      yes = list(
+        result = "You should use a chi-squared test for goodness of fit."
+      ),
+      no = list(
+        question = "Are you testing for independence?",
+          yes = list(
+            result = "You should use a chi-squared test for independence."
+          ),
+          no = list(
+            result = "Unfortunately this is not covered in the interactive figure; please start again."
+          )
+        )
+      )
+    )
+  )
+
+# Define button color hex codes
+button_colors <- list(
+  yes = "#3F6BB6",        # Green
+  no = "#DB4315",         # Red
+  back = "#9E9E9E",       # Gray
+  start_over = "#FFCB00", # syellow
+  result_bg = "#C0D6FF",  # Light green background for results
+  result_border = "#3F6BB6", # Slightly darker green border for results
+  result_text = "#000000"  # Dark green text for results
+)
+
+
+ui <- page_fluid(
+  # Add some custom CSS to style buttons with hex colors
+  tags$head(
+    tags$style(HTML(
+      paste0(
+        ".yes-btn { background-color: ", button_colors$yes, "; border-color: ", button_colors$yes, "; color: white; }",
+        ".no-btn { background-color: ", button_colors$no, "; border-color: ", button_colors$no, "; color: white; }",
+        ".back-btn { background-color: ", button_colors$back, "; border-color: ", button_colors$back, "; color: white; }",
+        ".start-over-btn { background-color: ", button_colors$start_over, "; border-color: ", button_colors$start_over, "; color: white; }",
+        ".result-box { background-color: ", button_colors$result_bg, "; border-color: ", button_colors$result_border, "; color: ", button_colors$result_text, "; border: 1px solid; padding: 15px; border-radius: 5px; }"
+      )
+    ))
+  ),
+  card(
+    card_header(
+      h2("Hypothesis testing interactive flowchart", class = "text-center")
+    ),
+    card_body(
+      uiOutput("question_ui"),
+      uiOutput("result_ui"),
+      div(
+        class = "d-flex justify-content-between mt-4",
+        actionButton("back_btn", "Back", icon = icon("arrow-left"), class = "back-btn"),
+        actionButton("start_over_btn", "Start Over", icon = icon("refresh"), class = "start-over-btn")
+      )
+    )
+  )
+)
+
+server <- function(input, output, session) {
+  # Keep track of the path through the decision tree
+  path_history <- reactiveVal(list())
+  
+  # Current node in the decision tree
+  current_node <- reactiveVal(decision_tree)
+  
+  # Update the UI based on the current node
+  output$question_ui <- renderUI({
+    node <- current_node()
+    if (is.null(node) || !hasName(node, "question")) {
+      return(NULL)
+    }
+    
+    div(
+      h4(node$question, class = "mb-4"),
+      div(
+        class = "d-flex justify-content-center gap-2",
+        actionButton("yes_btn", "Yes", class = "yes-btn"),
+        actionButton("no_btn", "No", class = "no-btn")
+      )
+    )
+  })
+  
+  output$result_ui <- renderUI({
+    node <- current_node()
+    if (is.null(node) || !hasName(node, "result")) {
+      return(NULL)
+    }
+    
+    div(
+      class = "result-box", # Using custom class instead of alert-success
+      h4("Recommendation:", class = "mb-3"),
+      p(node$result)
+    )
+  })
+  
+  # Navigate to the next node based on user choice
+  observeEvent(input$yes_btn, {
+    node <- current_node()
+    if (!is.null(node$yes)) {
+      path_history(c(path_history(), list(node)))
+      current_node(node$yes)
+    }
+  })
+  
+  observeEvent(input$no_btn, {
+    node <- current_node()
+    if (!is.null(node$no)) {
+      path_history(c(path_history(), list(node)))
+      current_node(node$no)
+    }
+  })
+  
+  # Go back to the previous question
+  observeEvent(input$back_btn, {
+    history <- path_history()
+    if (length(history) > 0) {
+      # Set current node to the last node in history
+      current_node(history[[length(history)]])
+      # Remove the last node from history
+      path_history(history[-length(history)])
+    }
+  })
+  
+  # Start over - reset to the root of the decision tree
+  observeEvent(input$start_over_btn, {
+    current_node(decision_tree)
+    path_history(list())
+  })
+}
+
+shinyApp(ui = ui, server = server)
+```
+
+<!-- <iframe src="https://slides.com/ellietrace/what-would-you-like-to-test-today/embed" width="576" height="420" title="What would you like to test today?" scrolling="no" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe> -->
+
+ 
+
+:::
+
+::: {.content-hidden when-format="html"}
+
+Choosing the appropriate test statistic is really important because they all have different inputs depending on the data you have available to you. The following checklist should be able to help you decide which test statistic to use.
+
+In what follows, $\sigma$ is the population standard deviation and $n$ is the sample size. 
+
+- To **compare means**
+    - with **one sample**
+        - if you know $\sigma$, *or* you don't know $\sigma$ *and* $n >30$, use a **$Z$-test**
+        - if you don't know $\sigma$ *and* $n\leq 30$, use a **$t$-test**
+    - with **two samples**
+        - where the samples are **independent**
+            - if you know $\sigma$ for both samples, *or* you don't know $\sigma$ *and* $n >30$, use a **two-sample $z$-test**
+            - if you don't know $\sigma$ for both samples *and* $n\leq 30$, use a **two-sample $t$-test**
+        - where the samples are **paired**
+            - use a **paired $t$-test**
+- To **test for variance $\sigma^2$**
+    - use a **$F$-test**
+- To **test for goodness of fit**
+    - use a **chi-squared goodness of fit test**
+- To **test for independence**
+    - use a **chi-squared test for independence** 
+
+Once you have found the test you want to use, you can refer to their relevant guide to make sure you are doing the correct calculations. Once you have the test statistic, you can proceed to the next step to decide on what level of statistical significance you would like to test against.
+
+:::
+
+# Significance levels
+
+::: {.callout-note}
+
+A **significance level** $\alpha$ (alpha) is the level of certainty you want to test your hypothesis with, or the line at which you would reject the null hypothesis $H_0$.
+
+This significance level is the percentage of risk that you are willing to accept rejecting a true null hypothesis. The smaller the $\alpha$, the smaller the risk of a false conclusion.
+
+:::
+
+Most commonly, $\alpha$ is set to $0.05$ $(5\%)$, $0.01$ $(1\%)$ or $0.10$ $(10\%)$. Usually, the most common choice is $\alpha=0.05$ (so a significance level of $5\%$). **This means you are willing to accept a $5\%$ risk of rejecting a true null hypothesis.**
+
+::: {.callout-tip}
+
+Rejecting a true null hypothesis is known as a **Type I error**; better known as a false positive. There is also a **Type II error** (a false negative), which is where you fail to reject the null hypothesis (resulting in a negative test) but in fact the alternative hypothesis is true. For more information on these, see [Guide: Errors in hypothesis testing].
+
+:::
+
+# Critical values and p-values
+
+You can use two different but equivalent methods to decide whether or not to reject your hypothesis to the stated significance level. These methods depend on **the probability distribution being used**; see [Guide: PMFs, PDFs, CDFs](pmfspdfscdfs.qmd) and [Overview: Probability distributions](../overviews/o-distributions.qmd) for more.
+
+::: {.callout-note}
+
+## Critical value
+
+A **critical value** is a boundary that defines the **rejection region** (or **critical region**) based on the significance level $\alpha$.
+
+:::
+
+For a **one-tailed test**, this critical region is at one end of the probability distribution with PDF $f(x)$. The critical value is then the unique $z$ such that 
+
+- $\displaystyle \int_{-\infty}^z f(x)\,\textrm{d}x = \alpha$ for a lower tail test
+    
+- $\displaystyle \int_{z}^\infty f(x)\,\textrm{d}x = \alpha$ for an upper tail test.
+
+For a **two-tailed test**, this critical region occupies **both ends** of the probability distribution with PDF $f(x)$. The **critical values** $z_1,z_2$ are the two boundaries such that $$\int_{-\infty}^{z_1} f(x)\,\textrm{d}x = \frac{\alpha}{2}\quad\textsf{and}\quad\int_{z_2}^{\infty} f(x)\,\textrm{d}x = \frac{\alpha}{2}$$ You can notice that you want $\alpha/2$ in a two-tailed test; this is because the critical region is split in half!
+
+:::{.callout-tip}
+
+If your probability distribution is **symmetric** (like the normal distribution), then $z_1 = -z_2$ in a two-tailed test. If it is not symmetric (like the $\chi^2$ distribution), then this doesn't happen. 
+
+:::
+
+Finding critical values for different significance levels is hard for **humans** to do, let alone any reader of this guide! You can use statistical tables or a computer to find the critical value for the chosen test and then compare your test statistic to the critical value you find. 
+
+It can be helpful to sketch or visualize the graph whilst doing this to make sure you are not missing any negatives and you are using the right critical region depending on if you are doing a one-tailed or a two-tailed test.
+
+Once the critical value(s) and critical region has been located, you can then perform your test. This is usually expressed in the language of **$p$-values:**
+
+::: {.callout-note}
+
+## $p$-value
+
+The **$p$-value** is the probability of obtaining a test statistic as extreme as the observed statistic, and is defined to be to the area under the distribution curve corresponding to the test statistic.
+
+:::
+
+The $p$-value will be different depending on the type of test used, whether it was a one-tailed or a two-tailed test.
+
+- If you have an upper-tailed test $$H_1: \mu>\mu_0$$ (where $\mu_0$ is the value you are testing your sample data against), then the $p$-value is the area to the **right** of the test statistic under the probability distribution curve. 
+
+- If you have a lower-tailed test $$H_1: \mu<\mu_0$$ the $p$-value is the area to the left of the test statistic under the probability distribution curve. 
+
+- In the case of a two-tailed test $$H_1:\mu\neq\mu_0$$, then the $p$-value corresponds to the areas beyond the critical values in both cases; you would need to **halve** $p$ in this case.
+
+You would then compare the $p$-value to $\alpha$. If the $p$-value is less than $\alpha$, **you reject $H_0$**. If the $p$-value is greater than or equal to $\alpha$, **you fail to reject $H_0$**.
+
+
+<!-- # Significance levels -->
+
+<!-- A **significance level** (often called alpha ($\alpha$)) is the level of certainty you want to test your hypothesis with, or the line at which you would reject **$H_0$**. Most commonly, $\alpha$ is set to $0.05$ $(5$%$)$, $0.01$ $(1$%$)$ or $0.10$ $(10$%$)$. The most common choice is $\alpha=0.05$ (so a significance level of $5$$\%$). **This means you are willing to accept a $5\%$ risk of rejecting a true null hypothesis.** -->
+
+::: {.content-visible when-format="html"}
+
+This has a different impact based on whether you are performing a one-tailed or a two-tailed test. You can use the interactive figure below to investigate this behaviour. For a lower one-tailed test, set $Z = -1.67$; for an upper one-tailed test, set $Z=1.67$.  You can see that the whole $5\%$ rejection region will be at one end of the results. This is because you are only testing whether the characteristic is greater than or equal to our comparative characteristic. In the case of a two-tailed test, set $Z = 1.96$. You can then see that the $5\%$ will be split across either end of the distribution to reject the $2.5\%$ at both far left and far right of the curve. This is because you are testing whether the test characteristic is both greater than or less than the comparative characteristic. 
+
+If your test statistic falls in the critical regions as defined by your test, that is when **you reject the null hypothesis $H_0$**.
+
+```{=html}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Z-Test P-Value Explorer</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 1rem;
+      background: #f5f6f8;
+      color: #222222;
+    }
+
+    .ztp-app {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .ztp-app .ztp-calculator-row {
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) minmax(0, 2fr);
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .ztp-app .ztp-card {
+      margin-bottom: 1rem;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid #dddddd;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .ztp-app .ztp-card-header {
+      padding: 0.75rem 1rem;
+      color: #ffffff;
+      background: #3F6BB6;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .ztp-app .ztp-card-body {
+      padding: 1rem;
+    }
+
+    .ztp-app .ztp-form-group {
+      margin-bottom: 1rem;
+    }
+
+    .ztp-app label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-weight: 500;
+    }
+
+    .ztp-app input[type="number"] {
+      width: 100%;
+      padding: 0.55rem 0.65rem;
+      border: 1px solid #cccccc;
+      border-radius: 5px;
+      background: #ffffff;
+      font-size: 1rem;
+    }
+
+    .ztp-app hr {
+      margin: 1.2rem 0;
+      border: 0;
+      border-top: 1px solid #dddddd;
+    }
+
+    .ztp-app .ztp-test-options {
+      padding: 0;
+      margin: 0;
+      border: 0;
+    }
+
+    .ztp-app .ztp-test-options legend {
+      margin-bottom: 0.6rem;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .ztp-app .ztp-radio-option {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.6rem;
+      cursor: pointer;
+      font-weight: 400;
+    }
+
+    .ztp-app .ztp-radio-option input {
+      flex: 0 0 auto;
+      width: 17px;
+      height: 17px;
+      margin: 0;
+      accent-color: #3F68B6;
+    }
+
+    .ztp-app .ztp-help-text {
+      margin: 0;
+      color: #555555;
+      font-size: 0.93rem;
+      line-height: 1.55;
+    }
+
+    .ztp-app .ztp-plot-title {
+      margin-bottom: 1rem;
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .ztp-app .ztp-chart-wrapper {
+      position: relative;
+      width: 100%;
+      height: 320px;
+    }
+
+    .ztp-app canvas {
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    .ztp-app .ztp-calculation-result {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .ztp-app .ztp-result-label {
+      color: #333333;
+    }
+
+    .ztp-app .ztp-result-value {
+      color: #3F68B6;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 1.18rem;
+    }
+
+    .ztp-app .ztp-input-error {
+      min-height: 1.4em;
+      margin-top: 0.5rem;
+      color: #b00020;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .ztp-app input:focus-visible,
+    .ztp-app canvas:focus-visible {
+      outline: 3px solid rgba(63, 104, 182, 0.38);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 768px) {
+      .ztp-app .ztp-calculator-row {
+        grid-template-columns: 1fr;
+      }
+
+      .ztp-app .ztp-chart-wrapper {
+        height: 280px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 0.5rem; }
+
+      .ztp-app .ztp-card-body {
+        padding: 0.9rem;
+      }
+
+      .ztp-app .ztp-chart-wrapper {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<main class="ztp-app">
+
+  <div class="ztp-calculator-row">
+
+    <section class="ztp-card" aria-labelledby="ztp-parameters-heading">
+      <div class="ztp-card-header" id="ztp-parameters-heading">
+        Input parameters
+      </div>
+
+      <div class="ztp-card-body">
+        <div class="ztp-form-group">
+          <label for="ztp-zscore">Z-score:</label>
+          <input
+            id="ztp-zscore"
+            type="number"
+            value="1.96"
+            step="0.01"
+            min="-8"
+            max="8"
+            inputmode="decimal"
+            aria-describedby="ztp-zscore-help ztp-input-error">
+
+          <div id="ztp-zscore-help" class="ztp-help-text">
+            Enter a Z-score between −8 and 8.
+          </div>
+
+          <div
+            id="ztp-input-error"
+            class="ztp-input-error"
+            role="alert"
+            aria-live="assertive">
+          </div>
+        </div>
+
+        <fieldset class="ztp-test-options">
+          <legend>Test type:</legend>
+
+          <label class="ztp-radio-option">
+            <input
+              type="radio"
+              name="ztp-test-type"
+              value="two"
+              checked>
+            <span>Two-tailed</span>
+          </label>
+
+          <label class="ztp-radio-option">
+            <input
+              type="radio"
+              name="ztp-test-type"
+              value="upper">
+            <span>One-tailed (upper)</span>
+          </label>
+
+          <label class="ztp-radio-option">
+            <input
+              type="radio"
+              name="ztp-test-type"
+              value="lower">
+            <span>One-tailed (lower)</span>
+          </label>
+        </fieldset>
+
+        <hr>
+
+        <p class="ztp-help-text">
+          This app demonstrates p-values in the standard normal distribution
+          for use in Z-testing.
+        </p>
+      </div>
+    </section>
+
+    <section class="ztp-card" aria-labelledby="ztp-plot-heading">
+      <div class="ztp-card-header" id="ztp-plot-heading">
+        Graphical representation
+      </div>
+
+      <div class="ztp-card-body">
+        <div class="ztp-plot-title" id="ztp-plot-title">
+          Two-tailed test with z = 1.96
+        </div>
+
+        <div class="ztp-chart-wrapper">
+          <canvas
+            id="ztp-density-chart"
+            tabindex="0"
+            role="img"
+            aria-describedby="ztp-chart-description"
+            aria-label="Standard normal density plot with two shaded tails">
+          </canvas>
+        </div>
+
+        <p id="ztp-chart-description" class="ztp-help-text">
+          The blue shaded region represents the p-value for the selected test.
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+  <section class="ztp-card" aria-labelledby="ztp-result-heading">
+    <div class="ztp-card-header" id="ztp-result-heading">
+      Result
+    </div>
+
+    <div class="ztp-card-body">
+      <div
+        id="ztp-result"
+        class="ztp-calculation-result"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true">
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function() {
+  "use strict";
+
+  const app = document.querySelector(".ztp-app");
+  if (!app) return;
+
+  const zInput = app.querySelector("#ztp-zscore");
+  const error = app.querySelector("#ztp-input-error");
+  const plotTitle = app.querySelector("#ztp-plot-title");
+  const result = app.querySelector("#ztp-result");
+  const chartDescription = app.querySelector("#ztp-chart-description");
+  const canvas = app.querySelector("#ztp-density-chart");
+  const ctx = canvas.getContext("2d");
+
+  function erf(value) {
+    const sign = value < 0 ? -1 : 1;
+    const z = Math.abs(value);
+    const t = 1 / (1 + 0.3275911 * z);
+
+    const approximation = 1 -
+      (((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t -
+      0.284496736) * t + 0.254829592) * t) * Math.exp(-z * z);
+
+    return sign * approximation;
+  }
+
+  function normalCDF(value) {
+    return 0.5 * (1 + erf(value / Math.sqrt(2)));
+  }
+
+  function normalPDF(value) {
+    return Math.exp(-0.5 * value * value) / Math.sqrt(2 * Math.PI);
+  }
+
+  function getTestType() {
+    const selected = app.querySelector(
+      'input[name="ztp-test-type"]:checked'
+    );
+
+    return selected ? selected.value : "two";
+  }
+
+  function validateZScore() {
+    const z = Number(zInput.value);
+    let message = "";
+
+    if (!Number.isFinite(z)) {
+      message = "Enter a valid numerical Z-score.";
+    } else if (z < -8 || z > 8) {
+      message = "Enter a Z-score between −8 and 8.";
+    }
+
+    error.textContent = message;
+    zInput.setAttribute("aria-invalid", message ? "true" : "false");
+
+    return message ? null : z;
+  }
+
+  function calculate(z, testType) {
+    let probability;
+    let label;
+
+    if (testType === "two") {
+      probability = 2 * normalCDF(-Math.abs(z));
+      label = "Two-tailed p-value";
+    } else if (testType === "upper") {
+      probability = 1 - normalCDF(z);
+      label = "Upper-tailed p-value";
+    } else {
+      probability = normalCDF(z);
+      label = "Lower-tailed p-value";
+    }
+
+    probability = Math.max(0, Math.min(1, probability));
+
+    return { probability, label };
+  }
+
+  function testName(testType) {
+    if (testType === "two") return "Two-tailed test";
+    if (testType === "upper") return "Upper-tailed test";
+    return "Lower-tailed test";
+  }
+
+  function drawChart(z, testType, calculation) {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const width = rect.width;
+    const height = rect.height;
+    const padding = { left: 58, right: 20, top: 22, bottom: 50 };
+    const chartWidth = width - padding.left - padding.right;
+    const chartHeight = height - padding.top - padding.bottom;
+    const xMinimum = -4;
+    const xMaximum = 4;
+    const yMaximum = 0.44;
+    const pointCount = 800;
+
+    function xScale(value) {
+      return padding.left +
+        ((value - xMinimum) / (xMaximum - xMinimum)) * chartWidth;
+    }
+
+    function yScale(value) {
+      return padding.top + chartHeight -
+        (value / yMaximum) * chartHeight;
+    }
+
+    function clamp(value, minimum, maximum) {
+      return Math.max(minimum, Math.min(maximum, value));
+    }
+
+    function fillArea(start, end) {
+      const boundedStart = clamp(start, xMinimum, xMaximum);
+      const boundedEnd = clamp(end, xMinimum, xMaximum);
+      if (boundedEnd <= boundedStart) return;
+
+      const count = Math.max(
+        2,
+        Math.round(pointCount * (boundedEnd - boundedStart) /
+        (xMaximum - xMinimum))
+      );
+
+      ctx.beginPath();
+      ctx.moveTo(xScale(boundedStart), yScale(0));
+
+      for (let i = 0; i <= count; i++) {
+        const value = boundedStart +
+          (i / count) * (boundedEnd - boundedStart);
+        ctx.lineTo(xScale(value), yScale(normalPDF(value)));
+      }
+
+      ctx.lineTo(xScale(boundedEnd), yScale(0));
+      ctx.closePath();
+      ctx.fillStyle = "rgba(63, 107, 182, 0.55)";
+      ctx.fill();
+    }
+
+    function drawBoundary(value) {
+      if (value < xMinimum || value > xMaximum) return;
+
+      ctx.strokeStyle = "#3F6BB6";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(xScale(value), yScale(0));
+      ctx.lineTo(xScale(value), yScale(normalPDF(value)));
+      ctx.stroke();
+    }
+
+    ctx.clearRect(0, 0, width, height);
+
+    ctx.font = "12px Arial";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+
+    for (let i = 0; i <= 4; i++) {
+      const density = i * 0.1;
+      const y = yScale(density);
+
+      ctx.strokeStyle = "#e5e5e5";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padding.left, y);
+      ctx.lineTo(width - padding.right, y);
+      ctx.stroke();
+
+      ctx.fillStyle = "#555555";
+      ctx.fillText(density.toFixed(1), padding.left - 8, y);
+    }
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "alphabetic";
+
+    for (let value = -4; value <= 4; value++) {
+      const x = xScale(value);
+
+      ctx.strokeStyle = "#eeeeee";
+      ctx.beginPath();
+      ctx.moveTo(x, padding.top);
+      ctx.lineTo(x, padding.top + chartHeight);
+      ctx.stroke();
+
+      ctx.fillStyle = "#333333";
+      ctx.fillText(value, x, padding.top + chartHeight + 20);
+    }
+
+    if (testType === "two") {
+      const boundary = Math.abs(z);
+      fillArea(xMinimum, -boundary);
+      fillArea(boundary, xMaximum);
+      drawBoundary(-boundary);
+      drawBoundary(boundary);
+    } else if (testType === "upper") {
+      fillArea(z, xMaximum);
+      drawBoundary(z);
+    } else {
+      fillArea(xMinimum, z);
+      drawBoundary(z);
+    }
+
+    ctx.beginPath();
+
+    for (let i = 0; i <= pointCount; i++) {
+      const value = xMinimum +
+        (i / pointCount) * (xMaximum - xMinimum);
+      const x = xScale(value);
+      const y = yScale(normalPDF(value));
+
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+
+    ctx.strokeStyle = "#222222";
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+
+    ctx.save();
+    ctx.setLineDash([5, 5]);
+    ctx.strokeStyle = "#777777";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(xScale(0), padding.top);
+    ctx.lineTo(xScale(0), padding.top + chartHeight);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.strokeStyle = "#777777";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(padding.left, padding.top);
+    ctx.lineTo(padding.left, padding.top + chartHeight);
+    ctx.lineTo(width - padding.right, padding.top + chartHeight);
+    ctx.stroke();
+
+    ctx.fillStyle = "#333333";
+    ctx.font = "13px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText(
+      "Z-score",
+      padding.left + chartWidth / 2,
+      height - 8
+    );
+
+    ctx.save();
+    ctx.translate(15, padding.top + chartHeight / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.textAlign = "center";
+    ctx.fillText("Density", 0, 0);
+    ctx.restore();
+
+    const description =
+      `${testName(testType)} with z equal to ${z.toFixed(2)}. ` +
+      `The blue shaded region represents a p-value of ` +
+      `${calculation.probability.toFixed(6)}.`;
+
+    canvas.setAttribute("aria-label", description);
+    chartDescription.textContent = description;
+  }
+
+  function update() {
+    const z = validateZScore();
+    const testType = getTestType();
+
+    if (z === null) {
+      result.textContent =
+        "Enter a valid Z-score to calculate the p-value.";
+      plotTitle.textContent = "Standard normal distribution";
+      chartDescription.textContent =
+        "The graph is unavailable because the Z-score is invalid.";
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      return;
+    }
+
+    const calculation = calculate(z, testType);
+
+    plotTitle.textContent =
+      `${testName(testType)} with z = ${z.toFixed(2)}`;
+
+    result.innerHTML =
+      `<span class="ztp-result-label">${calculation.label}: </span>` +
+      `<span class="ztp-result-value">` +
+      `${calculation.probability.toFixed(6)}</span>`;
+
+    drawChart(z, testType, calculation);
+  }
+
+  zInput.addEventListener("input", update);
+
+  app.querySelectorAll('input[name="ztp-test-type"]').forEach(
+    function(radio) {
+      radio.addEventListener("change", update);
+    }
+  );
+
+  let resizeTimer;
+
+  window.addEventListener("resize", function() {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(update, 80);
+  });
+
+  update();
+})();
+</script>
+
+</body>
+</html>
+
+
+```
+
+:::
+
+::: {.content-hidden when-format="html"}
+
+This has a different impact based on whether you are performing a one-tailed or a two-tailed test. As shown in @fig-1 and @fig-2, for a one-tailed test, that whole $5\%$ rejection region will be at one end of the results. This is because you are only testing whether the characteristic is greater than or equal to our comparative characteristic. In the case of a two-tailed test, that $5\%$ will be split across either end of the distribution to reject the $2.5\%$ at both far left and far right of the curve; this is shown in @fig-3. This is because you are testing whether the test characteristic is both greater than or less than the comparative characteristic. 
+
+If your test statistic falls in the critical regions as defined by your test, that is when **you reject the null hypothesis $H_0$**.
+
+![A **lower one-tailed probability distribution** where $\alpha=5\%$, the critical value is -1.67 and there is a highlighted area on the left tail of the curve representing a probability area of $p=0.05$. This highlighted area represents the critical region or area where you would reject the null hypothesis $H_0$](./FiguresPNG/hypothesistesting-fig3-3.png){fig-alt="A lower one-tailed probability distribution where $\alpha=5\%$, the critical value is -1.67 and there is a highlighted area on the left tail of the curve representing a probability area of $p=0.05$. This highlighted area represents the critical region or area where you would reject the null hypothesis $H_0$ The curve is an n shape sloping out at the bottom on both sides." #fig-1}
+
+![An **upper one-tail probability distribution** where $\alpha=5\%$, the critical value is 1.67 and there is a highlighted area on the right tail of the curve representing a probability area of $p=0.05$. This highlighted area represents the critical region or the area where you would reject the null hypothesis $H_0$.](./FiguresPNG/hypothesistesting-fig2-2.png){fig-alt="An upper one-tail probability distribution where $\alpha=5\%$, the critical value is 1.67 and there is a highlighted area on the right tail of the curve representing a probability area of $p=0.05$. This highlighted areas represent the area where you would reject the null hypothesis $H_0$ The curve is an n shape sloping out at the bottom on both sides. " #fig-2}
+
+![A **two-tailed test on the normal distribution** where $\alpha=5\%$, the critical value is 1.96 and there is a highlighted area on both the left and right tails of the curve representing a probability area of $p=0.025$ each. These highlighted areas represent the critical regions or the areas where you would reject the null hypothesis $H_0$.](./FiguresPNG/hypothesistesting-fig1-1.png){fig-alt="A two-tailed symmetric probability distribution where $\alpha=5\%$, the critical value is 1.96 and there is a highlighted blue area on both the left and right tails of the curve representing a probability area of $p=0.025$ each. These blue areas represent the area where you would reject the null hypothesis $H_0$. The curve is an n shape sloping out at the bottom on both sides. " #fig-3}
+
+:::
+
+# Forming a conclusion
+
+To form a conclusion you then use the test to decide whether or not to reject your null hypothesis $H_0$. 
+
+If the test statistic falls in the critical region, or if the $p$-value is less than $\alpha$, then you would **reject $H_0$**. This suggests there is enough evidence to support the alternative hypothesis.
+
+If the test statistic does not fall in the critical region, or if the $p$-value is greater than or equal to $\alpha$, this means there is not enough evidence to support the alternative hypothesis and you **fail to reject $H_0$**.
+
+::: {.callout-tip}
+
+To complete the problem, you then must formally state your conclusion. It's important that any conclusion is robust. You could use the following templates for help.
+
+> "I reject $H_0$ as there is sufficient evidence to conclude that the mean is greater than $50$."
+
+or 
+
+> "I do not reject $H_0$ as there is not sufficient evidence to conclude that the mean is greater than $50$."
+
+:::
+
+::: {.callout-warning}
+
+Hypothesis tests are based on sample data, not on the entire population. This means **you can never accept either hypothesis**; it is always a rejection or a failure to reject. This is because you cannot definitively 'prove' the null hypothesis to be true.
+
+<!-- If you do not reject $H_0$, this does not mean that the null hypothesis is necessarily correct; it means that the sample data didn’t provide strong enough evidence against it. If you do not reject $H_0$ but the null hypothesis is incorrect, this is a **false negative** or a **Type 2 error**. -->
+
+<!-- Similarly, if you reject $H_0$, this does not mean that the null hypothesis is necessarily incorrect; it means that the sample data provided strong enough evidence for the alternative hypothesis. If you reject $H_0$ but the null hypothesis is correct, this is a **false positive** or a **Type 1 error**. -->
+
+<!-- For more information about this see [Guide: Errors in hypothesis testing]. -->
+
+:::
+
+ 
+
+::: {.content-visible when-format="pdf"}
+
+::: {.callout-note appearance="simple"}
+
+## Example 4
+
+Your local mathematical sweet shop, Cantor's Confectionery, claims that the average weight of its popular Boole Bar is $5$ grams. You suspect that the actual average weight is less than $5$ grams, so you decide to perform a hypothesis test. You take a random sample of $30$ Boole Bars and find that the sample mean weight of the sample is $\bar{x} = 4.5$ grams with a sample standard deviation of $s=1.5$ grams. Because of the amazing production methods of Cantor's Confectionery, you can safely assume that the population standard deviation $\sigma = 1.5$ grams.
+
+You want to test if the average weight of the Boole Bars is less than $5$ grams at a significance level of $5\%$. This means that $\alpha = 0.05$.
+
+ 
+
+**State your hypotheses**
+
+Your null hypothesis is that the average weight of the bars is $\mu_0 = 5$ grams and your alternative hypothesis is the average weight of bars is less than $\mu_0 = 5$ grams. So $H_0:\mu=5$ and $H_1:\mu<5$.
+
+ 
+
+**Calculating the test statistic**
+
+In this case you have a sample of $30$ bars and you know the population standard deviation $\sigma = 1.5$. You are also testing the alternative hypothesis that $\mu < 5$. This implies that you would want to use a **lower one-tailed $Z$-test**. This means calculating a test statistic according to a $Z$-test, which is outlined here.
+
+First, you would need to calculate the standard error from the mean. This is $$SE = \frac{\sigma}{\sqrt{n}} = \frac{1.5}{\sqrt{30}}$$ Next, the test statistic ($Z$-score) is given by  $$Z = \frac{\bar{x} - \mu_0}{SE} = \frac{4.5 - 5}{\frac{1.5}{\sqrt{30}}} \approx -1.826$$ (See [Guide: Introduction to $Z$-testing] for more.)
+
+:::
+
+::: {.callout-note appearance="simple"}
+
+## Example 4 continued
+
+**Find the critical value or $p$-value**
+
+Since this is a lower one-tailed test, you need to find the critical value for $\alpha=0.05$ from a $Z$-table. The critical $Z$-value for a significance level of $0.05$ in a lower one-tailed test is $-1.645$.
+
+Alternatively, you can find the $p$-value associated with the test statistic $Z=−1.826$. You can use [Calculator: $Z$-testing](../apps/calculators/c-ztesting.qmd) to see that a $Z$-score of $-1.826$ corresponds to a $p$-value of approximately $0.033925$.
+
+ 
+
+**Conclusion**
+
+If your test statistic is less than the critical value $-1.645$ or $p\leq \alpha$, you can reject the null hypothesis $H_0$. If neither condition is met, you fail to reject the null hypothesis. 
+
+In this case, $Z=-1.826$, which is less than the critical value of $-1.645$. Similarly $p=0.033925$, which is smaller than $\alpha=0.05$. 
+
+So you can reject the null hypothesis $H_0$. There is enough evidence to conclude that the average weight of the Boole Bars is less than $5$ grams. It looks like Cantor Confectionery need to get to work...
+
+:::
+
+:::
+
+::: {.content-hidden when-format="pdf"}
+
+::: {.callout-note appearance="simple"}
+
+## Example 4
+
+Your local mathematical sweet shop, Cantor's Confectionery, claims that the average weight of its popular Boole Bar is $5$ grams. You suspect that the actual average weight is less than $5$ grams, so you decide to perform a hypothesis test. You take a random sample of $30$ Boole Bars and find that the sample mean weight of the sample is $\bar{x} = 4.5$ grams with a sample standard deviation of $s=1.5$ grams. Because of the amazing production methods of Cantor's Confectionery, you can safely assume that the population standard deviation $\sigma = 1.5$ grams.
+
+You want to test if the average weight of the Boole Bars is less than $5$ grams at a significance level of $5\%$. This means that $\alpha = 0.05$.
+
+**State your hypotheses**
+
+Your null hypothesis is that the average weight of the bars is $\mu_0 = 5$ grams and your alternative hypothesis is the average weight of bars is less than $\mu_0 = 5$ grams. So $H_0:\mu=5$ and $H_1:\mu<5$.
+
+**Calculating the test statistic**
+
+In this case you have a sample of $30$ bars and you know the population standard deviation $\sigma = 1.5$. You are also testing the alternative hypothesis that $\mu < 5$. This implies that you would want to use a **lower one-tailed $Z$-test**. This means calculating a test statistic according to a $Z$-test, which is outlined here.
+
+First, you would need to calculate the standard error from the mean. This is $$SE = \frac{\sigma}{\sqrt{n}} = \frac{1.5}{\sqrt{30}}$$ Next, the test statistic ($Z$-score) is given by  $$Z = \frac{\bar{x} - \mu_0}{SE} = \frac{4.5 - 5}{\frac{1.5}{\sqrt{30}}} \approx -1.826$$ (See [Guide: Introduction to $Z$-testing] for more.)
+
+**Find the critical value or $p$-value**
+
+Since this is a lower one-tailed test, you need to find the critical value for $\alpha=0.05$ from a $Z$-table. The critical $Z$-value for a significance level of $0.05$ in a lower one-tailed test is $-1.645$.
+
+Alternatively, you can find the $p$-value associated with the test statistic $Z=−1.826$. You can use [Calculator: $Z$-testing](../apps/calculators/c-ztesting.qmd) to see that a $Z$-score of $-1.826$ corresponds to a $p$-value of approximately $0.033925$.
+
+**Conclusion**
+
+If your test statistic is less than the critical value $-1.645$ or $p\leq \alpha$, you can reject the null hypothesis $H_0$. If neither condition is met, you fail to reject the null hypothesis. 
+
+In this case, $Z=-1.826$, which is less than the critical value of $-1.645$. Similarly $p=0.033925$, which is smaller than $\alpha=0.05$. 
+
+So you can reject the null hypothesis $H_0$. There is enough evidence to conclude that the average weight of the Boole Bars is less than $5$ grams. It looks like Cantor Confectionery need to get to work...
+
+:::
+
+:::
+
+# Quick check problems {-}
+
+<!-- add facility for webexercises to work on html -->
+
+::: {.content-visible when-format="html"}
+
+<!-- add facility to check answers at end rather than one at a time -->
+
+::: {.webex-check .webex-box data-topic="ITHT1"}
+
+1. What would your hypotheses be when testing whether the average battery life of a laptop is less than 10 hours?
+
+(a) $H_0:\mu>10$   $H_1:\mu<10$
+
+(b) $H_0:\mu=10$   $H_1:\mu\neq10$
+
+(c) $H_0:\mu=10$   $H_1:\mu<10$
+
+Answer: `r mcq(c("a", "b", answer = "c"))`.
+
+2. What $\alpha$ corresponds to a $10\%$ level of significance?
+
+Answer: $\alpha=$ `r fitb("0.1")`.
+
+3. What test would you use to compare means when you have one sample and you know the population standard deviation?
+
+Answer: `r mcq(c("t-test", "F-test", answer = "Z-test", "Chi-squared goodness of fit", "Chi-squared test for independence", "Paired t-test", "Z-test for proportion"))`.
+
+4. You are performing a two-tailed $Z$-test with $\alpha=0.05$ and critical values of $1.96$ and $-1.96$. Your test statistic is $-2.34$. What conclusion do you draw?
+
+Answer: `r mcq(c("I do not reject $H_0$", answer = "I reject H0"))`.
+
+:::
+
+:::
+
+::: {.content-hidden when-format="html"}
+
+1. What would your hypotheses be when testing whether the average battery life of a laptop is less than 10 hours?
+
+(a) $H_0:\mu>10$  $H_1:\mu<10$
+
+(b) $H_0:\mu=10$  $H_1:\mu\neq 10$
+
+(c) $H_0:\mu=10$  $H_1:\mu<10$
+
+2. What $\alpha$ corresponds to a $10\%$ level of significance?
+
+3. What test would you use to compare means when you have one sample and you know the population standard deviation?
+
+4. You are performing a two-tailed test with $\alpha=0.05$ and critical values of $1.96$ and $-1.96$. Your test statistic is $-2.34$. What conclusion do you draw?
+
+:::
+
+# Further reading {-}
+
+[For more questions on the subject, please go to Questions: Hypothesis testing.](../questions/qs-hypothesistesting.qmd)
+
+[For more information on how to perform a $Z$-test, please see Guide: $Z$-testing.]
+
+[For more information on type I and type II errors please see Guide: Errors in hypothesis testing.]
+
+## Version history {-}
+
+v1.0: initial version created 12/24 by Ellie Trace as part of a University of St Andrews VIP project.
+
+- v1.1: deprecated shinylive apps replaced 09/26 by tdhc.
+  
+[This work is licensed under CC BY-NC-SA 4.0.](https://creativecommons.org/licenses/by-nc-sa/4.0/?ref=chooser-v1)
+

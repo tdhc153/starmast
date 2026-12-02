@@ -15,80 +15,121 @@ draft: true
 library("webexercises")
 ```
 
-::: {.content-visible when-format="html"}
+:::{.content-visible when-format="html"}
+
 ```{=html}
-<table><tr><td style="vertical-align: middle"><strong>Narration of study guide:</strong>&nbsp;&nbsp;</td><td><audio controls><source src="./Narrations/introtottesting.mp3" type="audio/mpeg">Your browser does not support the audio element.</audio></tr></table>
+<table><tr><td style="vertical-align: middle"><strong>Narration of study guide:</strong>&nbsp;&nbsp;</td><td><audio controls><source src="./Narrations/introtoquadratics.mp3" type="audio/mpeg">Your browser does not support the audio element.</audio></tr></table>
 ```
+
 :::
 
 *Before reading this guide, it is recommended that you read [Guide: Introduction to hypothesis testing](hypothesistesting.qmd), [Guide: Introduction to probability](introtoprobability.qmd), [Guide: Expected value, variance, standard deviation](expectedvariance.qmd), and [Factsheet: t-distribution](../factsheets/t-dist.qmd)*
 
-A $t$*-test* is a commonly used statistical test for comparing sample means. A $t$-test is used with a sample to make inferences about a population. It helps determine whether the sample provides enough evidence to draw conclusions about the population mean. In this guide, $\mu$ represents the population mean that you are estimating and testing based on the sample.
+As you have seen in [Guide: Introduction to hypothesis testing](hypothesistesting.qmd), a **hypothesis test** is used to measure the validity of a statistical hypothesis about a large population. One of these hypothesis tests is called a $t$**-test**, which is used to compare means obtained from statistical samples. A $t$-test is used with a sample to make inferences about a wider population. It helps determine whether the sample provides enough evidence to draw conclusions about the generally unknown population mean $\mu$.
 
-This guide will cover two types of $t$-tests: **Student’s** $t$**-test** and **Welch’s** $t$**-test**. The origin of Student's $t$-test is really interesting! In 1908, William Sealy Gosset was working as a statistician at the Guinness Brewery in Dublin, Ireland. His job was to monitor quality control in the brewing process. Unlike many statisticians at the time, Gosset often had to make decisions using very small sample sizes. While looking at these small samples, Gosset noticed something important: the means and variances calculated from small samples did not behave according to the normal distribution, which most statisticians relied on. Realising that the standard approach was not suitable for small samples, he developed a new probability distribution that accounted for this extra uncertainty. This became known as a Student’s $t$-distribution, and it eventually led to the Student’s $t$-test. But why is it called the "Student's" $t$-test? Because the Guinness Brewery did not want its sampling methods leaked to the public. So, Gosset published his work under the pen name “Student”. Later, another statistician, Bernard Lewis Welch, extended Gosset’s work. He developed what is now called Welch’s $t$-test, which considers the original method and also makes comparisons between two samples when their variances are unequal.
+Where $t$-tests are particularly useful is the case where you may only have **small** sample sizes. If sample sizes are small, then they may not be **ideally** realised by the normal distribution due to the higher likelihood of data at each end - a 'heavier tail'. Usually, the distribution behind the $t$-test is usually a better fit for this kind of statistical work (see [Factsheet: $t$-distribution](../factsheets/f-tdist.qmd) for more details). This makes the $t$-test particularly useful when sample sizes are limited by real-life constraints but are roughly normal - such as people with a rare medical condition or subjects in a psychological study. 
+
+<!-- In this guide, $\mu$ represents the population mean that you are estimating and testing based on the sample. -->
+
+This guide will cover two types of $t$-tests: **Student’s** $t$**-test** for one sample/two sample $t$-testing (with equal sample variances) and **Welch’s** $t$**-test** for two sample $t$-testing (with different sample variances). This guide will explain where and when you will need to use these different $t$-tests.
 
 # What is a $t$-test?
 
-::: callout-note
+:::{.callout-note}
+
 ## Definition of a $t$-test
+
 A $t$**-test** is a hypothesis test where the test statistic follows a $t$-distribution.
+
 :::
 
 For more on hypothesis testing, see [Guide: Introduction to hypothesis testing](hypothesistesting.qmd) and for more on $t$-distributions, see [Factsheet: t-distribution](../factsheets/t-dist.qmd).
 
-::: callout-tip
-In statistics, a $t$-test is typically used when the sample size is less than $30$. With small samples, the estimate of the standard deviation is less stable. As the sample size increases, the estimate of the standard deviation becomes more stable, and the $t$-distribution gradually approaches the normal distribution. As the sample size reaches $30$, the difference between the $t$-distribution and the normal distribution becomes insignificant.
-So, a common *rule of thumb* in statistics is to use the $t$-distribution when the sample size is *less than* $30$.
+:::{.callout-tip}
+
+In statistics, a $t$-test can be used on a sample of any size when the data is roughly normally approximated. 
+
+In particular, this is true even if the sample size is less than $30$. With small samples, the estimate of the standard deviation is less stable. As the sample size increases, the estimate of the standard deviation becomes more stable, and the $t$-distribution gradually approaches the normal distribution. As the sample size reaches $30$, the difference between the $t$-distribution and the normal distribution becomes statistically insignificant.
+
 :::
 
-::: {.callout-note appearance="simple"}
+:::{.callout-note appearance="simple"}
+
 ## Example 1
+
 Cantor's Confectionery wants to test the average weight of their best selling chocolate swirls. They gather a sample of $21$ swirls and weigh each one, calculating the sample mean weight.
 
-You can use a $t$-test to do this.
+You can use a $t$-test to do this, as any data will be roughly normally approximated. 
+
 :::
 
 ## What is a Student's $t$-test?
-::: callout-note
+
+:::{.callout-note}
+
 ## Definition of Student's $t$-test
-A **Student's** $t$**-test** is a $t$-test where the samples are known to, or assumed to, have equal variance $(\sigma^2)$.
+
+A **Student's** $t$**-test** is a $t$-test where the samples are known to (or assumed to) have equal variance $(\sigma^2)$.
+
+:::
+
+:::{.callout-tip collapse="true"}
+
+The origin of Student's $t$-test is really interesting! In 1908, William Sealy Gosset was working as a statistician at the Guinness Brewery in Dublin, Ireland. His job was to monitor quality control in the brewing process. Unlike many statisticians at the time, Gosset often had to make decisions using very small sample sizes. While looking at these small samples, Gosset noticed something important: the means and variances calculated from small samples did not behave according to the normal distribution, which most statisticians relied on. Realising that the standard approach was not suitable for small samples, he developed a new probability distribution that accounted for this extra uncertainty. This became known as a Student’s $t$-distribution, and it eventually led to Student’s $t$-test. 
+
+But why is it called the "Student's" $t$-test? Because the Guinness Brewery did not want its sampling methods leaked to the public. So, Gosset published his work under the pen name "Student". 
+
+Later, another statistician, Bernard Lewis Welch, extended Gosset’s work. He developed what is now called Welch’s $t$-test, which considers the original method and also makes comparisons between two samples when their variances are unequal.
+
 :::
 
 ### When do you use a Student's $t$-test?
 
 #### When you have one sample
+
 A **one-sample Student's** $t$**-test** is a $t$-test where you have a single sample with one sample mean. The test involves comparing the sample mean to a known value.
 
-::: {.callout-note appearance="simple"}
+
+:::{.callout-note appearance="simple"}
+
 ## Example 2
+
 Cantor's Confectionery sell a $24$ door advent calendar, behind each door is a chocolate swirl. They open up one advent calendar and weigh all $24$ swirls. The sample mean is $12.1$ grams. They want to test if the average weight of a chocolate swirl is equal to $13$ grams, as stated on their website.
 
 You have a small sample of $24$ chocolate swirls, which has a sample mean of $12.1$ grams. You are testing the sample mean against a known value of $13$ grams. So, you can use a Student's $t$-test to do this.
+
 :::
 
 #### When you have two samples with equal variance
+
 A **two-sample Student's** $t$**-test** is a $t$-test where you have two samples, so two sample means. The test involves comparing the two sample means to **one another**.
 
-::: {.callout-note appearance="simple"}
+:::{.callout-note appearance="simple"}
+
 ## Example 3
+
 Cantor's Confectionery sells a vegan alternative to their $24$ door advent calendar. They open one vegan calendar and calculate the sample mean weight of the swirls, then do the same for a regular chocolate calendar. They want to test if the average weight of the vegan swirls is the same as the average weight of the regular swirls, assuming both samples have equal variance.
 
 You have two samples, each of size $24$ and with equal variance. So, you can use a two-sample Student's $t$-test to do this.
+
 :::
 
 #### When you have paired samples
 
 A **paired Student’s t-test** is a $t$-test that is used when you measure the same sample twice. The test involves comparing two sample means, taken from the same sample. It is most commonly used when sampling before and after a change to the sample. For example, before and after packaging.
 
-::: {.callout-note appearance="simple"}
+:::{.callout-note appearance="simple"}
+
 ## Example 4
 
 During the festive season, Cantor's Confectionery bring out their snowball caramel apples (which are their regular caramel apples... dipped in white chocolate). They take a sample of $15$ caramel apples and calculate the sample mean weight. They then dip the caramel apples in chocolate and re-calculate the sample mean weight. The samples are assumed to have equal variance.
 
 You have two samples which are paired and have equal variance. So, you can use a paired Student's $t$-test to test the weight of the apples before and after being dipped in chocolate.
+
 :::
 
-::: callout-tip
+:::{.callout-tip}
+
 ## Summary: When to use a Student's $t$-test
 
 -   When you are comparing one sample mean to a known value.
@@ -96,14 +137,17 @@ You have two samples which are paired and have equal variance. So, you can use a
 -   When you are comparing two sample means, with equal variance, to each other.
 
 -   When you are comparing two paired sample means, with equal variance, to each other.
+
 :::
 
-## What is a Welch's $t$-test?
+## What is Welch's $t$-test?
 
-::: callout-note
+:::{.callout-note}
+
 ## Definition of Welch's $t$-test
 
-**A Welch’s** $t$**-test** is a $t$-test where the samples have unequal or unknown variances $(\sigma_{1}^2)$ and $(\sigma_{2}^2)$.
+**Welch’s** $t$**-test** is a $t$-test where the samples have unequal or unknown variances $(\sigma_{1}^2)$ and $(\sigma_{2}^2)$.
+
 :::
 
 ### When do you use a Welch's $t$-test?
@@ -112,18 +156,22 @@ You have two samples which are paired and have equal variance. So, you can use a
 
 A **Welch's** $t$**-test** must always be a two sample test. This is because Welch's $t$-test is used on two samples with unequal variances.
 
-::: {.callout-note appearance="simple"}
+:::{.callout-note appearance="simple"}
+
 ## Example 5
 
 Cantor's Confectionery are partnering with Dirichlet's Distributors to mass produce chocolate swirls. They open two new factories and want to make sure that the average weight of a chocolate swirl is the same in both factories. They collect two batches, both of sample size $25$. The sample means and sample variances are different from both factories.
 
 You have two samples with unequal variance, so you can use a Welch's $t$-test to do this.
+
 :::
 
-::: callout-tip
+:::{.callout-tip}
+
 ## Summary: When to use a Welch's $t$-test
 
 -   When you are comparing two sample means, with unequal or unknown variances, to each other
+
 :::
 
 ### What other assumptions are made when constructing a $t$-test?
@@ -132,7 +180,7 @@ You have two samples with unequal variance, so you can use a Welch's $t$-test to
 
 All types of $t$-test require the observations to be **independent**. So, within the sample itself, the observations must be **independent**. Also, for two samples, the observations between samples must be **independent** too.
 
-#### Random Sampling
+#### Random sampling
 
 $t$-testing assumes that all of the data used is collected using a random sampling method. Typically, this method is **simple random sampling**, meaning that all of the data is selected randomly.
 
@@ -140,26 +188,32 @@ For more information on **simple random sampling**, see [Factsheet: Simple rando
 
 ## One and two-tailed $t$-tests
 
-Before constructing a $t$-test you also must decide whether you are performing a **one or two-tailed test**.
+Before constructing a $t$-test you also must decide whether you are performing a **one or two-tailed test**. The general rules are:
 
--   If you want to know whether two sample means are equal or different from each other, perform a **two-tailed test.**
+- If you want to know whether two sample means are equal or different from each other, perform a **two-tailed test.**
 
-::: {.callout-note appearance="simple"}
+- If you want to know whether a sample mean is **greater** than another, use an **upper one-tailed test**.
+
+- If you want to know whether a sample mean is **less** than another, use a **lower one-tailed test**.
+
+:::{.callout-note appearance="simple"}
+
 ## Example 6
 
 Cantor's Confectionery wants to test if their profits are the same on weekdays and weekends. To do this, they take a sample of profits from $2$ random weekdays and the $2$ weekend days, then calculate the sample means.
 
 Since you are testing whether the sample means are equal, this is a **two-tailed test.**
+
 :::
 
--   If you want to know whether one sample mean is greater or less than the other sample mean, perform a **one-tailed test**.
+:::{.callout-note appearance="simple"}
 
-::: {.callout-note appearance="simple"}
 ## Example 7
 
 Cantor's Confectionery wants to test if their profits are higher on weekends than on weekdays. To do this, they take a sample of profits from $2$ random weekdays and the $2$ weekend days, then calculate the sample means.
 
-Since you are testing whether the weekend profits are greater than the weekday profits, this is a **one-tailed test**.
+Since you are testing whether the weekend profits are greater than the weekday profits, this is an **upper one-tailed test**.
+
 :::
 
 For more about one and two tailed tests and why they are used, see: [Guide: One and two-tailed tests](tailedtests.qmd).
@@ -174,161 +228,151 @@ You can consider whether you are looking to perform:
 
 -   A one or two-tailed $t$-test?
 
-::: {.content-visible when-format="html"}
+:::{.content-visible when-format="html"}
+
 ### $t$-test flowchart
-Use the following flowchart to decide what type of $t$-test you will perform.
+
+You can use the following flowchart to decide what type of $t$-test you will perform.
 
 
-```{shinylive-r}
-#| standalone: true
-#| viewerHeight: 550
-library(shiny)
-library(bslib)
+```{=html}
 
-ui <- page_fluid(
-  theme = bs_theme(bg = "#ffffff", fg = "#000000"),
-  titlePanel("T-test selection flowchart"),
-  card(
-    card_header("Interactive flowchart: Which t-test should I use?"),
-    card_body(uiOutput("flowchart"))
-  )
-)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>t-test selection flowchart</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 1rem; background: #f5f6f8; color: #222; }
+    .tsf-app { width: 100%; max-width: 1000px; margin: 0 auto; }
+    .tsf-app .tsf-card { overflow: hidden; background: #fff; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+    .tsf-app .tsf-card-header { padding: .75rem 1rem; color: #fff; background: #3F6BB6; font-weight: 700; line-height: 1.4; }
+    .tsf-app .tsf-card-body { padding: 1rem; }
+    .tsf-app .tsf-progress { margin-bottom: 1rem; color: #555; text-align: center; font-size: .92rem; }
+    .tsf-app .tsf-progress-track { width: 100%; height: 8px; margin-top: .45rem; overflow: hidden; background: #e5e5e5; border-radius: 999px; }
+    .tsf-app .tsf-progress-bar { height: 100%; width: 20%; background: #3F6BB6; transition: width .2s ease; }
+    .tsf-app .tsf-panel { max-width: 620px; min-height: 230px; margin: 0 auto; padding: 1.3rem; border: 1px solid #d9e2f2; border-radius: 10px; background: #f8faff; text-align: center; }
+    .tsf-app .tsf-panel[hidden] { display: none; }
+    .tsf-app .tsf-panel-title { margin: 0 0 .55rem; font-size: 1.3rem; }
+    .tsf-app .tsf-panel-text { margin: .35rem 0; line-height: 1.55; }
+    .tsf-app .tsf-button-row { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem; margin-top: 1.25rem; }
+    .tsf-app .tsf-button { min-height: 44px; padding: .65rem 1rem; border: 1px solid #31558f; border-radius: 6px; color: #fff; background: #3F6BB6; font: inherit; font-weight: 700; cursor: pointer; }
+    .tsf-app .tsf-button:hover { background: #31558f; }
+    .tsf-app .tsf-secondary-button { border-color: #666; background: #666; }
+    .tsf-app .tsf-secondary-button:hover { background: #4f4f4f; }
+    .tsf-app .tsf-result-panel { color: #fff; background: #db4315; border-color: #c43a12; }
+    .tsf-app .tsf-result-panel .tsf-panel-title { font-size: 1.45rem; }
+    .tsf-app .tsf-result-list { display: inline-block; margin: .6rem auto 0; padding-left: 1.25rem; text-align: left; line-height: 1.55; }
+    .tsf-app .tsf-result-note { margin: .8rem 0 0; font-style: italic; line-height: 1.5; }
+    .tsf-app .tsf-history { margin-top: 1rem; padding: .75rem; border: 1px solid #ddd; border-radius: 6px; background: #fafafa; color: #555; font-size: .9rem; line-height: 1.5; }
+    .tsf-app .tsf-history strong { color: #333; }
+    .tsf-app .tsf-button:focus-visible { outline: 3px solid rgba(63,104,182,.42); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { .tsf-app .tsf-progress-bar { transition: none; } }
+    @media (max-width: 520px) { body { padding: .5rem; } .tsf-app .tsf-card-body { padding: .8rem; } .tsf-app .tsf-panel { padding: 1rem; } .tsf-app .tsf-button { width: 100%; } }
+  </style>
+</head>
+<body>
+<main class="tsf-app">
+  <section class="tsf-card" aria-labelledby="tsf-heading">
+    <div class="tsf-card-header" id="tsf-heading">Interactive flowchart: Which t-test should I use?</div>
+    <div class="tsf-card-body">
+      <div class="tsf-progress" aria-hidden="true"><span id="tsf-progress-text">Starting question</span><div class="tsf-progress-track"><div class="tsf-progress-bar" id="tsf-progress-bar"></div></div></div>
 
-server <- function(input, output, session) {
-  current_step <- reactiveVal(1)
-  
-  observeEvent(input$reset, current_step(1))
-  observeEvent(input$step1_one, current_step(2))
-  observeEvent(input$step1_two, current_step(3))
-  observeEvent(input$step2_yes, current_step(4))
-  observeEvent(input$step2_no, current_step(5))
-  observeEvent(input$step3_paired, current_step(6))
-  observeEvent(input$step3_independent, current_step(7))
-  observeEvent(input$step7_yes, current_step(8))
-  observeEvent(input$step7_no, current_step(9))
-  
-  observeEvent(input$back, {
-    step <- current_step()
-    new_step <- switch(as.character(step),
-      "2" = 1, "3" = 1,
-      "4" = 2, "5" = 2,
-      "6" = 3, "7" = 3,
-      "8" = 7, "9" = 7,
-      1
-    )
-    current_step(new_step)
-  })
-  
-  output$flowchart <- renderUI({
-    step <- current_step()
-    
-    make_button <- function(id, label, color) {
-      actionButton(id, label, style = paste0(
-        "background-color:", color, "; color:white; border:none; padding:12px 24px; ",
-        "margin:6px; font-size:16px; border-radius:6px; font-weight:600;"
-      ))
-    }
-    
-    make_panel <- function(bg, text_color, content, buttons) {
-      tagList(
-        div(style = "text-align:center; padding:20px;",
-          div(style = paste0("background-color:", bg, "; color:", text_color, 
-                            "; padding:20px; border-radius:10px; margin:20px auto; max-width:500px;"),
-            content
-          ),
-          div(style = "margin-top:30px;", buttons)
-        )
-      )
-    }
-    
-    result_panel <- function(title, items) {
-      make_panel("#db4315", "white",
-        tagList(
-          h2(title),
-          hr(style = "border-color:white;"),
-          h4("Use this test when:"),
-          tags$ul(style = "text-align:left; display:inline-block;", lapply(items, tags$li))
-        ),
-        tagList(make_button("back", "← Back", "#666666"), make_button("reset", "Start over", "#666666"))
-      )
-    }
-    
-    nav_buttons <- if(step > 1) {
-      tagList(br(), br(), make_button("back", "← Back", "#666666"), make_button("reset", "Start over", "#666666"))
-    } else {
-      NULL
-    }
-    
-    switch(as.character(step),
-      "1" = make_panel("#ffffff", "#000000",
-        tagList(h3("How many samples do you have?"),
-                p("Are you comparing one sample to a known value or two samples?")),
-        tagList(make_button("step1_one", "One sample", "#3f68b6"),
-                make_button("step1_two", "Two samples", "#3f68b6"))
-      ),
-      "2" = make_panel("#ffffff", "#000000",
-        tagList(h3("One-tailed or two-tailed?"),
-                p("Do you have a directional hypothesis or are you testing for any difference?")),
-        tagList(make_button("step2_yes", "One-tailed", "#3f68b6"),
-                make_button("step2_no", "Two-tailed", "#3f68b6"),
-                nav_buttons)
-      ),
-      "3" = make_panel("#ffffff", "#000000",
-        tagList(h3("Are the samples paired or independent?"),
-                p("Paired: same subjects measured twice (before/after)"),
-                p("Independent: different subjects in each group")),
-        tagList(make_button("step3_paired", "Paired samples", "#3f68b6"),
-                make_button("step3_independent", "Independent samples", "#3f68b6"),
-                nav_buttons)
-      ),
-      "4" = result_panel("✓ One-sample Student's t-test (one-tailed)",
-        c("Comparing one sample mean to a known population value",
-          "You have a directional hypothesis",
-          "Example: Is the average height greater than 170 cm?")
-      ),
-      "5" = result_panel("✓ One-sample Student's t-test (two-tailed)",
-        c("Comparing one sample mean to a known population value",
-          "Testing for any difference",
-          "Example: Is the average height different from 170 cm?")
-      ),
-      "6" = make_panel("#db4315", "white",
-        tagList(
-          h2("✓ Paired-samples Student's t-test"),
-          hr(style = "border-color:white;"),
-          tags$ul(style = "text-align:left; display:inline-block;",
-            tags$li("Same subjects measured twice"),
-            tags$li("Matched pairs of observations"),
-            tags$li("Example: blood pressure before and after treatment")
-          ),
-          p(style = "margin-top:15px; font-style:italic;",
-            "Can be one-tailed or two-tailed depending on the hypothesis.")
-        ),
-        tagList(make_button("back", "← Back", "#666666"), make_button("reset", "Start over", "#666666"))
-      ),
-      "7" = make_panel("white", "black",
-        tagList(h3("Do the groups have equal variances?"),
-                p("This can be tested using Levene's test or an F-test.")),
-        tagList(make_button("step7_yes", "Yes (equal variances)", "#3f68b6"),
-                make_button("step7_no", "No (unequal variances)", "#3f68b6"),
-                br(), br(),
-                make_button("back", "← Back", "#666666"),
-                make_button("reset", "Start over", "#666666"))
-      ),
-      "8" = result_panel("✓ Independent samples Student's t-test",
-        c("Two independent groups",
-          "Equal variances assumed",
-          "Example: comparing scores between two similar classes")
-      ),
-      "9" = result_panel("✓ Welch's t-test",
-        c("Two independent groups",
-          "Unequal variances assumed",
-          "Example: comparing groups with different variability")
-      )
-    )
-  })
-}
+      <section class="tsf-panel" id="tsf-step-1" data-tsf-step="1" tabindex="-1">
+        <h2 class="tsf-panel-title">How many samples do you have?</h2>
+        <p class="tsf-panel-text">Are you comparing one sample with a known value, or comparing two samples?</p>
+        <div class="tsf-button-row">
+          <button class="tsf-button" type="button" data-tsf-next="2" data-tsf-choice="One sample">One sample</button>
+          <button class="tsf-button" type="button" data-tsf-next="3" data-tsf-choice="Two samples">Two samples</button>
+        </div>
+      </section>
 
-shinyApp(ui, server)
+      <section class="tsf-panel" id="tsf-step-2" data-tsf-step="2" tabindex="-1" hidden>
+        <h2 class="tsf-panel-title">One-tailed or two-tailed?</h2>
+        <p class="tsf-panel-text">Do you have a directional hypothesis, or are you testing for any difference?</p>
+        <div class="tsf-button-row">
+          <button class="tsf-button" type="button" data-tsf-next="4" data-tsf-choice="Directional hypothesis">One-tailed</button>
+          <button class="tsf-button" type="button" data-tsf-next="5" data-tsf-choice="Any difference">Two-tailed</button>
+        </div>
+      </section>
+
+      <section class="tsf-panel" id="tsf-step-3" data-tsf-step="3" tabindex="-1" hidden>
+        <h2 class="tsf-panel-title">Are the samples paired or independent?</h2>
+        <p class="tsf-panel-text"><strong>Paired:</strong> the same subjects are measured twice, or observations are deliberately matched.</p>
+        <p class="tsf-panel-text"><strong>Independent:</strong> different subjects are in each group.</p>
+        <div class="tsf-button-row">
+          <button class="tsf-button" type="button" data-tsf-next="6" data-tsf-choice="Paired samples">Paired samples</button>
+          <button class="tsf-button" type="button" data-tsf-next="7" data-tsf-choice="Independent samples">Independent samples</button>
+        </div>
+      </section>
+
+      <section class="tsf-panel tsf-result-panel" id="tsf-step-4" data-tsf-step="4" tabindex="-1" hidden>
+        <h2 class="tsf-panel-title">✓ One-sample Student's t-test, one-tailed</h2>
+        <h3>Use this test when:</h3>
+        <ul class="tsf-result-list"><li>Comparing one sample mean with a known or hypothesised population value</li><li>You have a directional hypothesis</li><li>Example: Is the average height greater than 170 cm?</li></ul>
+      </section>
+
+      <section class="tsf-panel tsf-result-panel" id="tsf-step-5" data-tsf-step="5" tabindex="-1" hidden>
+        <h2 class="tsf-panel-title">✓ One-sample Student's t-test, two-tailed</h2>
+        <h3>Use this test when:</h3>
+        <ul class="tsf-result-list"><li>Comparing one sample mean with a known or hypothesised population value</li><li>Testing for any difference in either direction</li><li>Example: Is the average height different from 170 cm?</li></ul>
+      </section>
+
+      <section class="tsf-panel tsf-result-panel" id="tsf-step-6" data-tsf-step="6" tabindex="-1" hidden>
+        <h2 class="tsf-panel-title">✓ Paired-samples Student's t-test</h2>
+        <ul class="tsf-result-list"><li>The same subjects are measured twice</li><li>Observations form meaningful matched pairs</li><li>Example: blood pressure before and after treatment</li></ul>
+        <p class="tsf-result-note">The test may be one-tailed or two-tailed depending on the hypothesis. Analyse the within-pair differences.</p>
+      </section>
+
+      <section class="tsf-panel" id="tsf-step-7" data-tsf-step="7" tabindex="-1" hidden>
+        <h2 class="tsf-panel-title">Can equal population variances reasonably be assumed?</h2>
+        <p class="tsf-panel-text">The pooled Student's test assumes equal variances. Welch's test does not and is often the safer default when the assumption is uncertain.</p>
+        <div class="tsf-button-row">
+          <button class="tsf-button" type="button" data-tsf-next="8" data-tsf-choice="Equal variances assumed">Yes, equal variances</button>
+          <button class="tsf-button" type="button" data-tsf-next="9" data-tsf-choice="Equal variances not assumed">No or unsure</button>
+        </div>
+      </section>
+
+      <section class="tsf-panel tsf-result-panel" id="tsf-step-8" data-tsf-step="8" tabindex="-1" hidden>
+        <h2 class="tsf-panel-title">✓ Independent-samples Student's t-test</h2>
+        <h3>Use this test when:</h3>
+        <ul class="tsf-result-list"><li>There are two independent groups</li><li>Equal population variances can reasonably be assumed</li><li>Example: comparing scores from two similar classes</li></ul>
+      </section>
+
+      <section class="tsf-panel tsf-result-panel" id="tsf-step-9" data-tsf-step="9" tabindex="-1" hidden>
+        <h2 class="tsf-panel-title">✓ Welch's t-test</h2>
+        <h3>Use this test when:</h3>
+        <ul class="tsf-result-list"><li>There are two independent groups</li><li>Equal variances are not assumed or sample sizes differ substantially</li><li>Example: comparing groups with different variability</li></ul>
+      </section>
+
+      <div class="tsf-button-row" id="tsf-navigation" hidden>
+        <button class="tsf-button tsf-secondary-button" id="tsf-back" type="button">← Back</button>
+        <button class="tsf-button tsf-secondary-button" id="tsf-reset" type="button">Start over</button>
+      </div>
+
+      <div class="tsf-history" id="tsf-history" role="status" aria-live="polite" aria-atomic="true"><strong>Current path:</strong> Start</div>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  "use strict";
+  const root=document.querySelector('.tsf-app');if(!root)return;
+  const panels=[...root.querySelectorAll('[data-tsf-step]')],navigation=root.querySelector('#tsf-navigation'),backButton=root.querySelector('#tsf-back'),resetButton=root.querySelector('#tsf-reset'),historyOutput=root.querySelector('#tsf-history'),progressText=root.querySelector('#tsf-progress-text'),progressBar=root.querySelector('#tsf-progress-bar');
+  const parents={2:1,3:1,4:2,5:2,6:3,7:3,8:7,9:7};let current=1,path=[{step:1,label:'Start'}];
+  const resultSteps=new Set([4,5,6,8,9]);
+  function progressFor(step){if(step===1)return{label:'Starting question',width:20};if([2,3].includes(step))return{label:'Question 2',width:45};if(step===7)return{label:'Question 3',width:70};return{label:'Recommendation',width:100}}
+  function show(step,choice){current=step;if(choice){const existing=path.findIndex(item=>item.step===step);if(existing>=0)path=path.slice(0,existing);path.push({step,label:choice})}panels.forEach(panel=>panel.hidden=Number(panel.dataset.tsfStep)!==step);navigation.hidden=step===1;const progress=progressFor(step);progressText.textContent=progress.label;progressBar.style.width=progress.width+'%';historyOutput.innerHTML='<strong>Current path:</strong> '+path.map(item=>item.label).join(' → ');const panel=root.querySelector(`#tsf-step-${step}`);panel.focus();if(resultSteps.has(step)){const heading=panel.querySelector('h2');historyOutput.setAttribute('aria-label',`Recommendation: ${heading.textContent}. Current path: ${path.map(item=>item.label).join(', ')}`)}}
+  root.querySelectorAll('[data-tsf-next]').forEach(button=>button.addEventListener('click',()=>show(Number(button.dataset.tsfNext),button.dataset.tsfChoice)));
+  backButton.addEventListener('click',()=>{const parent=parents[current]||1;path=path.filter(item=>item.step!==current);show(parent)});
+  resetButton.addEventListener('click',()=>{path=[{step:1,label:'Start'}];show(1)});
+  show(1);
+})();
+</script>
+</body>
+</html>
 
 ```
 
@@ -336,10 +380,12 @@ shinyApp(ui, server)
 :::
 
 
-::: {.content-hidden when-format="html"}
+:::{.content-hidden when-format="html"}
+
 ### $t$-test flowchart
 
 #### Which t-test should I use? 
+
 **Step 1:** *How many samples do you have?*
 
 - One sample: go to Step 2 
@@ -350,21 +396,26 @@ shinyApp(ui, server)
 - One-tailed: You have a one-sample Student's t-test (one-tailed) 
 - Two-tailed: You have a one-sample Student's t-test (two-tailed)
 
-*Step 3: Paired or independent?* 
+*Step 3: Paired samples or independent samples?* 
+
 Paired: Paired-samples Student's t-test (can be one-tailed or two-tailed)
 Independent: go to Step 4
 
-*Step 4:Equal variances?* 
+*Step 4: Equal variances?* 
+
 Yes: Independent-samples Student's t-test
 No: Welch's t-test
+
 :::
 
 ## Step 2: Define your null and alternative hypothesis
 
 $H_0$ is your **null hypothesis.** This is what you believe to be to be true. $H_1$ is your **alternative hypothesis**. This is the alternative case which you are testing for.
 
-::: {.callout-note appearance="simple"}
+:::{.callout-note appearance="simple"}
+
 ## Example 8
+
 Cantor's Confectionery takes a sample of $10$ sugar cookies and calculates their average diameter to determine how much sugar to purchase for next month. This month, they assumed the average diameter was $9$cm but now they want to test if the average diameter is greater than $9$cm.
 
 You can construct a null and alternative hypothesis for this.
@@ -383,9 +434,11 @@ You can construct a null and alternative hypothesis for this.
 -   This is a two-tailed $t$-test.
 
 So, your hypothesis is $H_0: \mu_1 = \mu_2 \hspace{0.5cm} H_1: \mu_1 \neq \mu_2$.
+
 :::
 
-::: {.callout-note appearance="simple"}
+:::{.callout-note appearance="simple"}
+
 ## Example 9
 
 A rival company, Lovelace's Lollies, believes their sugar cookies have a wider diameter than those made at Cantor's Confectionery. They take a sample of $10$ sugar cookies and calculate the average diameter. They assume equal variance between their sample and Cantor's Confectionery's sample.
@@ -397,6 +450,7 @@ You can construct a null and alternative hypothesis for this.
 -   This is a one-tailed $t$-test.
 
 So, your hypothesis is $H_0: \mu_1 = \mu_2 \hspace{0.5 cm}H_1: \mu_1 > \mu_2$.
+
 :::
 
 ## Step 3: Define your significance level $(\alpha)$
@@ -409,13 +463,15 @@ Fore more on significance levels, see [Guide: Introduction to hypothesis testing
 
 The **test statistic** is used to tell you how far away your result is from the null hypothesis. How you calculate $\tau$ depends on the type of test you are conducting and the number of samples you have.
 
-::: callout-tip
+:::{.callout-tip}
+
 ### What does the test statistic tell you?
 
 -   If your test statistic is **small**, it suggests that your result is **close** to what was predicted in your null hypothesis. 
 -   If your test statistic is **large**, it suggests that your result is **far** to what was predicted in your null hypothesis.
 
-"Small" and "large" are always judged relative to the critical value of your $t$-test. 
+"Small" and "large" are always judged relative to the critical value of your $t$-test.
+
 :::
 
 #### One-sample test statistic
@@ -436,12 +492,16 @@ $$
     \tau=\frac{\bar{x}-\mu_0}{s/\sqrt{n}}
 $$
 
-::: callout-important
+:::{.callout-important}
+
 Often, $s/\sqrt{n}$ is referred to as the **standard error** of the sample.
+
 :::
 
-::: {.callout-note appearance="simple"}
+:::{.callout-note appearance="simple"}
+
 ## Example 10
+
 Cantor's Confectionery want to compare the average weight of their chocolate Easter eggs to the market average. They took a sample of $13$ Easter eggs and calculated the sample mean weight. They now need to calculate a test statistic using the data they have collected.
 
 | Quantity                  | Symbol    | Value and unit |
@@ -488,12 +548,16 @@ then, the $t$**-test statistic** $(\tau)$ is:
 
 $$ \tau=\frac{\mu_1-\mu_2}{\sqrt{\left(\frac{s_1^2}{n_1}\right)+\left(\frac{s_2^2}{n_2}\right)}} $$
 
-::: callout-important
+:::{.callout-important}
+
 This test statistic will look different for a Student's $t$-test and a Welch's $t$-test. For a Student's $t$-test, $s_1$ and $s_2$ are the same. For a Welch's $t$-test, they are not.
+
 :::
 
-::: {.callout-note appearance="simple"}
+:::{.callout-note appearance="simple"}
+
 ## Example 11
+
 Lovelace's Lollies have taken two samples of their bestselling lollipops. For both samples, they weighed each lollipop and calculated the sample mean weight. They want to calculate a test statistic so that they can compare the two sample means. Their computer system produced the output below.
 
 | Quantity                      | Symbol  | Value and unit |
@@ -517,11 +581,14 @@ $$
 
 :::
 
-::: callout-important
+:::{.callout-important}
+
 A test statistic can be negative! The sign of a test statistic depends on the nature of the test and the data you have.
+
 :::
 
-::: {.callout-note appearance="simple"}
+:::{.callout-note appearance="simple"}
+
 ## Example 12
 
 Cantor's Confectionery now take a second sample of Easter eggs on another day to compare to their first sample in Example 10. They want to produce a test statistic with the following computer output:
@@ -537,250 +604,163 @@ Cantor's Confectionery now take a second sample of Easter eggs on another day to
 
 The standard deviations of the two samples are unequal. The test statistic is given by:
 
-$$ \tau=\frac{\mu_1-\mu_2}{\sqrt{(\frac{s_1^2}{n_1})+(\frac{s_2^2}{n_2})}} $$\
+$$\tau=\frac{\mu_1-\mu_2}{\sqrt{(\frac{s_1^2}{n_1})+(\frac{s_2^2}{n_2})}}$$
 so
 
 $$
     \tau = \frac{92 - 91.45}{\sqrt{(\frac{0.4^2}{23})+ (\frac{0.25^2}{21})}} = 5.5185\qquad \textsf{ to 4dp.}
 $$
+
 :::
 
-::: {.content-visible when-format="html"}
+:::{.content-visible when-format="html"}
 
 ### Test statistic calculator
 
 Use the following calculator to generate $t$**-test statistics.**
 
-```{shinylive-r}
-#| standalone: true
-#| viewerHeight: 600
-library(shiny)
-library(bslib)
+```{=html}
 
-ui <- page_fluid(
-  title = "t-statistic Calculator",
-  
-  # Navigation buttons
-  layout_columns(
-    col_widths = 12,
-    card(
-      card_body(
-        div(
-          style = "text-align: center; margin-bottom: 20px;",
-          actionButton("show_one_sample", "One sample t-test", 
-                       class = "btn-primary", style = "margin-right: 10px;"),
-          actionButton("show_two_sample", "Two-sample t-test", 
-                       class = "btn-outline-primary")
-        )
-      )
-    )
-  ),
-      
-  # One-sample t-test panel
-  conditionalPanel(
-    condition = "input.current_tab == 'one_sample'",
-    layout_columns(
-      col_widths = c(6, 6),
-      card(
-        card_header("Sample Data"),
-        card_body(
-          numericInput("n1", "Sample size (n)", value = 30, min = 1, step = 1),
-          numericInput("xbar1", "Sample mean", value = 50, step = 0.01),
-          numericInput("s1", "Sample standard deviation", value = 10, min = 0.001, step = 0.01),
-          numericInput("mu0", "Population mean (μ₀)", value = 45, step = 0.01),
-          hr(),
-          helpText("Calculate t-statistic for testing whether sample mean differs from population mean.")
-        )
-      ),
-      card(
-        card_header("Results"),
-        card_body(
-          verbatimTextOutput("one_sample_results")
-        )
-      )
-    )
-  ),
-      
-  # Two-sample t-test panel
-  conditionalPanel(
-    condition = "input.current_tab == 'two_sample'",
-    layout_columns(
-      col_widths = c(4, 4, 4),
-      card(
-        card_header("Sample 1"),
-        card_body(
-          numericInput("n1_two", "Sample Size (n₁)", value = 25, min = 1, step = 1),
-          numericInput("xbar1_two", "Sample Mean (x̄₁)", value = 52, step = 0.01),
-          numericInput("s1_two", "Sample Standard Deviation (s₁)", value = 8, min = 0.001, step = 0.01)
-        )
-      ),
-      card(
-        card_header("Sample 2"),
-        card_body(
-          numericInput("n2_two", "Sample Size (n₂)", value = 30, min = 1, step = 1),
-          numericInput("xbar2_two", "Sample Mean (x̄₂)", value = 48, step = 0.01),
-          numericInput("s2_two", "Sample Standard Deviation (s₂)", value = 10, min = 0.001, step = 0.01)
-        )
-      ),
-      card(
-        card_header("Test Settings"),
-        card_body(
-          radioButtons("test_type", "Test type:",
-                       choices = list("Independent Samples (Equal variances)" = "independent",
-                                      "Independent Samples (Welch's t-test)" = "welch",
-                                      "Paired Samples" = "paired"),
-                       selected = "independent"),
-          hr(),
-          helpText("Choose between pooled t-test, Welch's t-test, or paired samples t-test.")
-        )
-      )
-    ),
-    layout_columns(
-      col_widths = 12,
-      card(
-        card_header("Results"),
-        card_body(
-          verbatimTextOutput("two_sample_results")
-        )
-      )
-    )
-  ),
-      
-  # Hidden input to track current tab
-  textInput("current_tab", "", value = "one_sample", width = "0px"),
-  tags$style("#current_tab { display: none; }"),
-  uiOutput("button_css")
-)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>t-statistic calculator</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 1rem; background: #f5f6f8; color: #222; }
+    .tsc-app { width: 100%; max-width: 1200px; margin: 0 auto; }
+    .tsc-app .tsc-card { margin-bottom: 1rem; overflow: hidden; background: #fff; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+    .tsc-app .tsc-card-header { padding: .75rem 1rem; color: #fff; background: #3F6BB6; font-weight: 700; line-height: 1.4; }
+    .tsc-app .tsc-card-body { padding: 1rem; }
+    .tsc-app .tsc-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem; }
+    .tsc-app .tsc-nav-button { min-height: 42px; padding: .55rem .95rem; border: 1px solid #3F6BB6; border-radius: 5px; background: #fff; color: #3F6BB6; font: inherit; font-weight: 700; cursor: pointer; }
+    .tsc-app .tsc-nav-button[aria-selected="true"] { background: #3F6BB6; color: #fff; }
+    .tsc-app .tsc-nav-button:hover { background: #31558f; color: #fff; }
+    .tsc-app .tsc-two-column { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+    .tsc-app .tsc-three-column { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+    .tsc-app .tsc-panel[hidden] { display: none; }
+    .tsc-app .tsc-group { margin-bottom: 1rem; }
+    .tsc-app label { display: block; margin-bottom: .4rem; font-weight: 600; }
+    .tsc-app input[type="number"] { width: 100%; padding: .58rem .68rem; border: 1px solid #ccc; border-radius: 5px; background: #fff; font-size: 1rem; }
+    .tsc-app fieldset { padding: 0; margin: 0; border: 0; }
+    .tsc-app legend { margin-bottom: .65rem; font-weight: 700; }
+    .tsc-app .tsc-radio { display: flex; align-items: flex-start; gap: .5rem; margin-bottom: .65rem; cursor: pointer; font-weight: 500; line-height: 1.4; }
+    .tsc-app .tsc-radio input { flex: 0 0 auto; width: 17px; height: 17px; margin: .1rem 0 0; accent-color: #3F6BB6; }
+    .tsc-app hr { margin: 1.15rem 0; border: 0; border-top: 1px solid #ddd; }
+    .tsc-app .tsc-help { margin: .5rem 0 0; color: #555; font-size: .92rem; line-height: 1.5; }
+    .tsc-app .tsc-warning { padding: .75rem; border-left: 5px solid #b36b00; background: #fff7e8; color: #5b3a00; font-size: .92rem; line-height: 1.5; }
+    .tsc-app .tsc-error { min-height: 1.4em; color: #b00020; font-size: .92rem; font-weight: 600; }
+    .tsc-app .tsc-results { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .75rem; }
+    .tsc-app .tsc-result-item { padding: .8rem; border: 1px solid #d9e2f2; border-radius: 6px; background: #f4f7fc; text-align: center; }
+    .tsc-app .tsc-result-label { display: block; margin-bottom: .25rem; color: #555; font-size: .9rem; }
+    .tsc-app .tsc-result-value { color: #203f73; font-size: 1.1rem; font-weight: 700; overflow-wrap: anywhere; }
+    .tsc-app .tsc-formula { grid-column: 1 / -1; padding: .9rem; border: 1px solid #d9e2f2; border-radius: 6px; background: #f4f7fc; color: #203f73; text-align: center; font-family: "Courier New", monospace; font-weight: 700; line-height: 1.55; }
+    .tsc-app input:focus-visible, .tsc-app button:focus-visible { outline: 3px solid rgba(63,104,182,.4); outline-offset: 2px; }
+    @media (max-width: 850px) { .tsc-app .tsc-three-column { grid-template-columns: 1fr; } .tsc-app .tsc-results { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 650px) { body { padding: .5rem; } .tsc-app .tsc-two-column, .tsc-app .tsc-results { grid-template-columns: 1fr; } .tsc-app .tsc-card-body { padding: .9rem; } }
+  </style>
+</head>
+<body>
+<main class="tsc-app">
+  <section class="tsc-card">
+    <div class="tsc-card-body">
+      <div class="tsc-nav" role="tablist" aria-label="Choose t-test calculator">
+        <button class="tsc-nav-button" id="tsc-one-tab" type="button" role="tab" aria-selected="true" aria-controls="tsc-one-panel">One-sample t-test</button>
+        <button class="tsc-nav-button" id="tsc-two-tab" type="button" role="tab" aria-selected="false" aria-controls="tsc-two-panel">Two-sample t-test</button>
+      </div>
+    </div>
+  </section>
 
-server <- function(input, output, session) {
-  
-  # Switch tab logic
-  observeEvent(input$show_one_sample, {
-    updateTextInput(session, "current_tab", value = "one_sample")
-  })
-  
-  observeEvent(input$show_two_sample, {
-    updateTextInput(session, "current_tab", value = "two_sample")
-  })
-      
-  # Dynamic CSS
-  output$button_css <- renderUI({
-    if (input$current_tab == "one_sample") {
-      tags$style("
-        #show_one_sample { 
-          background-color: #3F6BB6 !important; 
-          border-color: #3F6BB6 !important; 
-          color: white !important; 
-        }
-        #show_two_sample { 
-          background-color: transparent !important; 
-          border-color: #3F6BB6 !important; 
-          color: #3F6BB6 !important; 
-        }
-      ")
-    } else {
-      tags$style("
-        #show_one_sample { 
-          background-color: transparent !important; 
-          border-color: #3F6BB6 !important; 
-          color: #3F6BB6 !important; 
-        }
-        #show_two_sample { 
-          background-color: #3F6BB6 !important; 
-          border-color: #3F6BB6 !important; 
-          color: white !important; 
-        }
-      ")
-    }
-  })
- 
-  # One-sample t-test logic
-  output$one_sample_results <- renderText({
-    n <- input$n1
-    xbar <- input$xbar1
-    s <- input$s1
-    mu0 <- input$mu0
-    
-    t_stat <- (xbar - mu0) / (s / sqrt(n))
-    df <- n - 1
-    se <- s / sqrt(n)
-    
-    paste0(
-      "T-statistic: ", round(t_stat, 6), "\n",
-      "Degrees of freedom: ", df, "\n",
-      "Standard error: ", round(se, 6), "\n\n",
-      "Formula: t = (x̄ - μ₀) / (s / √n)\n",
-      "x̄ = ", xbar, ", μ₀ = ", mu0, ", s = ", s, ", n = ", n
-    )
-  })
-  
-  # Two-sample t-test logic
-  output$two_sample_results <- renderText({
-    n1 <- input$n1_two
-    xbar1 <- input$xbar1_two
-    s1 <- input$s1_two
-    n2 <- input$n2_two
-    xbar2 <- input$xbar2_two
-    s2 <- input$s2_two
-    test_type <- input$test_type
-    
-    if (test_type == "independent") {
-      # Pooled t-test
-      sp <- sqrt(((n1 - 1) * s1^2 + (n2 - 1) * s2^2) / (n1 + n2 - 2))
-      se <- sp * sqrt(1/n1 + 1/n2)
-      t_stat <- (xbar1 - xbar2) / se
-      df <- n1 + n2 - 2
-      
-      result <- paste0(
-        "Independent samples t-test (Equal variances assumed)\n",
-        "T-statistic: ", round(t_stat, 6), "\n",
-        "Degrees of freedom: ", df, "\n",
-        "Pooled standard deviation: ", round(sp, 6), "\n",
-        "Standard error: ", round(se, 6), "\n\n",
-        "Formula: t = (x̄₁ - x̄₂) / (sp × √(1/n₁ + 1/n₂))"
-      )
-      
-    } else if (test_type == "welch") {
-      # Welch's t-test
-      se <- sqrt((s1^2 / n1) + (s2^2 / n2))
-      t_stat <- (xbar1 - xbar2) / se
-      df_num <- (s1^2 / n1 + s2^2 / n2)^2
-      df_den <- ((s1^2 / n1)^2 / (n1 - 1)) + ((s2^2 / n2)^2 / (n2 - 1))
-      df <- df_num / df_den
-      
-      result <- paste0(
-        "Welch's t-test (Unequal variances)\n",
-        "T-statistic: ", round(t_stat, 6), "\n",
-        "Degrees of freedom (Welch): ", round(df, 2), "\n",
-        "Standard error: ", round(se, 6), "\n\n",
-        "Formula: t = (x̄₁ - x̄₂) / √(s₁²/n₁ + s₂²/n₂)\n",
-        "df = [(s₁²/n₁ + s₂²/n₂)²] / [ (s₁²/n₁)²/(n₁−1) + (s₂²/n₂)²/(n₂−1) ]"
-      )
-      
-    } else {
-      # Paired t-test approximation
-      n <- min(n1, n2)
-      s_diff <- sqrt(s1^2 + s2^2)
-      se <- s_diff / sqrt(n)
-      t_stat <- (xbar1 - xbar2) / se
-      df <- n - 1
-      
-      result <- paste0(
-        "Paired samples t-test (approximation)\n",
-        "T-statistic: ", round(t_stat, 6), "\n",
-        "Degrees of freedom: ", df, "\n",
-        "Standard error of differences: ", round(se, 6), "\n\n",
-        "Formula: t = (x̄₁ - x̄₂) / (s_diff / √n)\n",
-        "s_diff ≈ √(s₁² + s₂²) = ", round(s_diff, 6)
-      )
-    }
-    
-    return(result)
-  })
-}
+  <section class="tsc-panel" id="tsc-one-panel" role="tabpanel" aria-labelledby="tsc-one-tab">
+    <div class="tsc-two-column">
+      <section class="tsc-card" aria-labelledby="tsc-one-input-heading">
+        <div class="tsc-card-header" id="tsc-one-input-heading">Sample data</div>
+        <div class="tsc-card-body">
+          <div class="tsc-group"><label for="tsc-one-n">Sample size (n):</label><input id="tsc-one-n" type="number" value="30" min="2" step="1" aria-describedby="tsc-one-error"></div>
+          <div class="tsc-group"><label for="tsc-one-mean">Sample mean (x̄):</label><input id="tsc-one-mean" type="number" value="50" step="0.01" aria-describedby="tsc-one-error"></div>
+          <div class="tsc-group"><label for="tsc-one-sd">Sample standard deviation (s):</label><input id="tsc-one-sd" type="number" value="10" min="0.001" step="0.01" aria-describedby="tsc-one-error"></div>
+          <div class="tsc-group"><label for="tsc-one-mu0">Population mean under H₀ (μ₀):</label><input id="tsc-one-mu0" type="number" value="45" step="0.01" aria-describedby="tsc-one-error"></div>
+          <div class="tsc-error" id="tsc-one-error" role="alert" aria-live="assertive"></div>
+          <hr>
+          <p class="tsc-help">Calculates the t-statistic for testing whether a sample mean differs from a specified population mean.</p>
+        </div>
+      </section>
+      <section class="tsc-card" aria-labelledby="tsc-one-results-heading">
+        <div class="tsc-card-header" id="tsc-one-results-heading">Results</div>
+        <div class="tsc-card-body"><div class="tsc-results" id="tsc-one-results" role="status" aria-live="polite" aria-atomic="true">
+          <div class="tsc-result-item"><span class="tsc-result-label">t-statistic</span><span class="tsc-result-value" id="tsc-one-t"></span></div>
+          <div class="tsc-result-item"><span class="tsc-result-label">Degrees of freedom</span><span class="tsc-result-value" id="tsc-one-df"></span></div>
+          <div class="tsc-result-item"><span class="tsc-result-label">Standard error</span><span class="tsc-result-value" id="tsc-one-se"></span></div>
+          <div class="tsc-result-item"><span class="tsc-result-label">Mean difference</span><span class="tsc-result-value" id="tsc-one-difference"></span></div>
+          <div class="tsc-formula" id="tsc-one-formula">t = (x̄ − μ₀) / (s / √n)</div>
+        </div></div>
+      </section>
+    </div>
+  </section>
 
-shinyApp(ui, server)
+  <section class="tsc-panel" id="tsc-two-panel" role="tabpanel" aria-labelledby="tsc-two-tab" hidden>
+    <div class="tsc-three-column">
+      <section class="tsc-card" aria-labelledby="tsc-sample-one-heading"><div class="tsc-card-header" id="tsc-sample-one-heading">Sample 1</div><div class="tsc-card-body">
+        <div class="tsc-group"><label for="tsc-two-n1">Sample size (n₁):</label><input id="tsc-two-n1" type="number" value="25" min="2" step="1" aria-describedby="tsc-two-error"></div>
+        <div class="tsc-group"><label for="tsc-two-mean1">Sample mean (x̄₁):</label><input id="tsc-two-mean1" type="number" value="52" step="0.01" aria-describedby="tsc-two-error"></div>
+        <div class="tsc-group"><label for="tsc-two-sd1">Sample standard deviation (s₁):</label><input id="tsc-two-sd1" type="number" value="8" min="0.001" step="0.01" aria-describedby="tsc-two-error"></div>
+      </div></section>
+      <section class="tsc-card" aria-labelledby="tsc-sample-two-heading"><div class="tsc-card-header" id="tsc-sample-two-heading">Sample 2</div><div class="tsc-card-body">
+        <div class="tsc-group"><label for="tsc-two-n2">Sample size (n₂):</label><input id="tsc-two-n2" type="number" value="30" min="2" step="1" aria-describedby="tsc-two-error"></div>
+        <div class="tsc-group"><label for="tsc-two-mean2">Sample mean (x̄₂):</label><input id="tsc-two-mean2" type="number" value="48" step="0.01" aria-describedby="tsc-two-error"></div>
+        <div class="tsc-group"><label for="tsc-two-sd2">Sample standard deviation (s₂):</label><input id="tsc-two-sd2" type="number" value="10" min="0.001" step="0.01" aria-describedby="tsc-two-error"></div>
+      </div></section>
+      <section class="tsc-card" aria-labelledby="tsc-settings-heading"><div class="tsc-card-header" id="tsc-settings-heading">Test settings</div><div class="tsc-card-body">
+        <fieldset><legend>Test type:</legend>
+          <label class="tsc-radio"><input type="radio" name="tsc-test-type" value="independent" checked><span>Independent samples, equal variances</span></label>
+          <label class="tsc-radio"><input type="radio" name="tsc-test-type" value="welch"><span>Independent samples, Welch's t-test</span></label>
+          <label class="tsc-radio"><input type="radio" name="tsc-test-type" value="paired"><span>Paired samples approximation</span></label>
+        </fieldset>
+        <hr>
+        <p class="tsc-help">Choose a pooled-variance test, Welch's unequal-variance test, or the summary-statistics paired approximation used by the original app.</p>
+      </div></section>
+    </div>
+    <section class="tsc-card" aria-labelledby="tsc-two-results-heading">
+      <div class="tsc-card-header" id="tsc-two-results-heading">Results</div>
+      <div class="tsc-card-body">
+        <div class="tsc-error" id="tsc-two-error" role="alert" aria-live="assertive"></div>
+        <div class="tsc-results" id="tsc-two-results" role="status" aria-live="polite" aria-atomic="true">
+          <div class="tsc-result-item"><span class="tsc-result-label">Test</span><span class="tsc-result-value" id="tsc-two-name"></span></div>
+          <div class="tsc-result-item"><span class="tsc-result-label">t-statistic</span><span class="tsc-result-value" id="tsc-two-t"></span></div>
+          <div class="tsc-result-item"><span class="tsc-result-label">Degrees of freedom</span><span class="tsc-result-value" id="tsc-two-df"></span></div>
+          <div class="tsc-result-item"><span class="tsc-result-label">Standard error</span><span class="tsc-result-value" id="tsc-two-se"></span></div>
+          <div class="tsc-formula" id="tsc-two-formula"></div>
+        </div>
+        <div class="tsc-warning" id="tsc-paired-warning" hidden>
+          A genuine paired t-test requires the standard deviation of the paired differences, or the original paired observations. This option reproduces the original app's approximation s<sub>diff</sub> ≈ √(s₁²+s₂²), which assumes zero covariance and may be inappropriate for genuinely paired data.
+        </div>
+      </div>
+    </section>
+  </section>
+</main>
+<script>
+(function(){
+  "use strict";
+  const root=document.querySelector('.tsc-app');if(!root)return;
+  const oneTab=root.querySelector('#tsc-one-tab'),twoTab=root.querySelector('#tsc-two-tab'),onePanel=root.querySelector('#tsc-one-panel'),twoPanel=root.querySelector('#tsc-two-panel');
+  const one={n:root.querySelector('#tsc-one-n'),mean:root.querySelector('#tsc-one-mean'),sd:root.querySelector('#tsc-one-sd'),mu0:root.querySelector('#tsc-one-mu0'),error:root.querySelector('#tsc-one-error'),t:root.querySelector('#tsc-one-t'),df:root.querySelector('#tsc-one-df'),se:root.querySelector('#tsc-one-se'),difference:root.querySelector('#tsc-one-difference'),formula:root.querySelector('#tsc-one-formula')};
+  const two={n1:root.querySelector('#tsc-two-n1'),mean1:root.querySelector('#tsc-two-mean1'),sd1:root.querySelector('#tsc-two-sd1'),n2:root.querySelector('#tsc-two-n2'),mean2:root.querySelector('#tsc-two-mean2'),sd2:root.querySelector('#tsc-two-sd2'),error:root.querySelector('#tsc-two-error'),name:root.querySelector('#tsc-two-name'),t:root.querySelector('#tsc-two-t'),df:root.querySelector('#tsc-two-df'),se:root.querySelector('#tsc-two-se'),formula:root.querySelector('#tsc-two-formula'),warning:root.querySelector('#tsc-paired-warning')};
+  const fmt=v=>Number.isFinite(v)?Number(v.toFixed(6)).toString():'Not available';
+  function switchTab(tab){const isOne=tab==='one';onePanel.hidden=!isOne;twoPanel.hidden=isOne;oneTab.setAttribute('aria-selected',String(isOne));twoTab.setAttribute('aria-selected',String(!isOne));(isOne?oneTab:twoTab).focus()}
+  function validateNumber(input,message,condition){const value=Number(input.value),valid=Number.isFinite(value)&&condition(value);input.setAttribute('aria-invalid',valid?'false':'true');return valid?{value,error:''}:{value,error:message}}
+  function updateOne(){const values=[validateNumber(one.n,'Sample size must be a whole number of at least 2.',v=>Number.isInteger(v)&&v>=2),validateNumber(one.mean,'Enter a valid sample mean.',Number.isFinite),validateNumber(one.sd,'Sample standard deviation must be greater than 0.',v=>v>0),validateNumber(one.mu0,'Enter a valid population mean.',Number.isFinite)];const errors=values.map(v=>v.error).filter(Boolean);if(errors.length){one.error.textContent=errors.join(' ');[one.t,one.df,one.se,one.difference].forEach(o=>o.textContent='Not available');return}one.error.textContent='';const [n,xbar,s,mu0]=values.map(v=>v.value),se=s/Math.sqrt(n),difference=xbar-mu0,t=difference/se;one.t.textContent=fmt(t);one.df.textContent=n-1;one.se.textContent=fmt(se);one.difference.textContent=fmt(difference);one.formula.textContent=`t = (${fmt(xbar)} − ${fmt(mu0)}) / (${fmt(s)} / √${n}) = ${fmt(t)}`}
+  function testType(){const r=root.querySelector('input[name="tsc-test-type"]:checked');return r?r.value:'independent'}
+  function updateTwo(){const values=[validateNumber(two.n1,'Sample 1 size must be a whole number of at least 2.',v=>Number.isInteger(v)&&v>=2),validateNumber(two.mean1,'Enter a valid sample 1 mean.',Number.isFinite),validateNumber(two.sd1,'Sample 1 standard deviation must be greater than 0.',v=>v>0),validateNumber(two.n2,'Sample 2 size must be a whole number of at least 2.',v=>Number.isInteger(v)&&v>=2),validateNumber(two.mean2,'Enter a valid sample 2 mean.',Number.isFinite),validateNumber(two.sd2,'Sample 2 standard deviation must be greater than 0.',v=>v>0)];const errors=values.map(v=>v.error).filter(Boolean);if(errors.length){two.error.textContent=errors.join(' ');[two.name,two.t,two.df,two.se].forEach(o=>o.textContent='Not available');two.formula.textContent='';return}two.error.textContent='';const [n1,m1,s1,n2,m2,s2]=values.map(v=>v.value),type=testType(),difference=m1-m2;let se,t,df,name,formula;if(type==='independent'){const sp=Math.sqrt(((n1-1)*s1*s1+(n2-1)*s2*s2)/(n1+n2-2));se=sp*Math.sqrt(1/n1+1/n2);t=difference/se;df=n1+n2-2;name='Pooled equal-variance';formula=`sₚ = ${fmt(sp)}; t = (x̄₁ − x̄₂) / [sₚ√(1/n₁ + 1/n₂)] = ${fmt(t)}`;two.warning.hidden=true}else if(type==='welch'){se=Math.sqrt(s1*s1/n1+s2*s2/n2);t=difference/se;const numerator=(s1*s1/n1+s2*s2/n2)**2,denominator=(s1*s1/n1)**2/(n1-1)+(s2*s2/n2)**2/(n2-1);df=numerator/denominator;name="Welch's unequal-variance";formula=`t = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂) = ${fmt(t)}`;two.warning.hidden=true}else{const n=Math.min(n1,n2),sdDifference=Math.sqrt(s1*s1+s2*s2);se=sdDifference/Math.sqrt(n);t=difference/se;df=n-1;name='Paired approximation';formula=`s_diff ≈ ${fmt(sdDifference)}; t = (x̄₁ − x̄₂) / (s_diff / √n) = ${fmt(t)}`;two.warning.hidden=false}two.name.textContent=name;two.t.textContent=fmt(t);two.df.textContent=Number.isInteger(df)?df:df.toFixed(2);two.se.textContent=fmt(se);two.formula.textContent=formula}
+  oneTab.addEventListener('click',()=>switchTab('one'));twoTab.addEventListener('click',()=>switchTab('two'));Object.values(one).filter(v=>v instanceof HTMLInputElement).forEach(i=>i.addEventListener('input',updateOne));[two.n1,two.mean1,two.sd1,two.n2,two.mean2,two.sd2].forEach(i=>i.addEventListener('input',updateTwo));root.querySelectorAll('input[name="tsc-test-type"]').forEach(r=>r.addEventListener('change',updateTwo));updateOne();updateTwo();
+})();
+</script>
+</body>
+</html>
+
 ```
+
 :::
 
 ## Step 5: Forming a conclusion
@@ -803,119 +783,132 @@ In order to draw a conclusion for your $t$ test, you have two options:
 
 -   Convert the test statistic to a **$p$-value.**
 
-::: callout-important
+:::{.callout-important}
+
 To use **either** approach, you will be asked for the **degrees of freedom**. For all types of $t$-testing the degrees of freedom are $n - p$.
 
 -   $n$ is the sample size.
 
-<!-- -->
-
 -   $p$ is the number of samples.
+
 :::
 
 ### Comparing the test statistic directly to a critical value $(t)$
 
 Because all $t$-tests assume that the test statistic follows a $t$-distribution. You can use a critical value $(t)$ and compare it to your test statistic $(\tau)$.
 
-::: {.content-visible when-format="html"}
+:::{.content-visible when-format="html"}
+
 ### Critical value calculator
 
-Use the following calculator to generate **critical values.**
+You can use the following calculator to generate **critical values.**
 
-```{shinylive-r}
-#| standalone: true
-#| viewerHeight: 600
-library(shiny)
-library(bslib)
+```{=html}
 
-ui <- page_sidebar(
-  title = "t-Distribution Critical Value Calculator",
-  sidebar = sidebar(
-    numericInput(
-      "df",
-      "Degrees of Freedom:",
-      value = 10,
-      min = 1,
-      step = 1
-    ),
-    radioButtons(
-      "test_type",
-      "Type of Test:",
-      choices = c(
-        "Two-tailed" = "two",
-        "One-tailed (right)" = "right",
-        "One-tailed (left)" = "left"
-      ),
-      selected = "two"
-    ),
-    numericInput(
-      "alpha",
-      "Significance Level (α):",
-      value = 0.05,
-      min = 0.001,
-      max = 0.5,
-      step = 0.01
-    )
-  ),
-  card(
-    card_header("Critical Value(s)"),
-    verbatimTextOutput("critical_value")
-  )
-)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>t-distribution critical value calculator</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 1rem; background: #f5f6f8; color: #222; }
+    .tcv-app { width: 100%; max-width: 1200px; margin: 0 auto; }
+    .tcv-app .tcv-row { display: grid; grid-template-columns: minmax(290px,1fr) minmax(0,2fr); gap: 1rem; align-items: stretch; }
+    .tcv-app .tcv-card { margin-bottom: 1rem; overflow: hidden; background: #fff; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+    .tcv-app .tcv-card-header { padding: .75rem 1rem; color: #fff; background: #3F6BB6; font-weight: 700; line-height: 1.4; }
+    .tcv-app .tcv-card-body { padding: 1rem; }
+    .tcv-app .tcv-group { margin-bottom: 1rem; }
+    .tcv-app label { display: block; margin-bottom: .4rem; font-weight: 600; }
+    .tcv-app input[type="number"] { width: 100%; padding: .58rem .68rem; border: 1px solid #ccc; border-radius: 5px; background: #fff; font-size: 1rem; }
+    .tcv-app fieldset { padding: 0; margin: 0; border: 0; }
+    .tcv-app legend { margin-bottom: .65rem; font-weight: 700; }
+    .tcv-app .tcv-radio { display: flex; align-items: flex-start; gap: .5rem; margin-bottom: .65rem; cursor: pointer; font-weight: 500; line-height: 1.4; }
+    .tcv-app .tcv-radio input { flex: 0 0 auto; width: 17px; height: 17px; margin: .1rem 0 0; accent-color: #3F6BB6; }
+    .tcv-app hr { margin: 1.15rem 0; border: 0; border-top: 1px solid #ddd; }
+    .tcv-app .tcv-error { min-height: 1.4em; color: #b00020; font-size: .92rem; font-weight: 600; }
+    .tcv-app .tcv-title { margin-bottom: .7rem; text-align: center; font-size: 1.1rem; font-weight: 600; }
+    .tcv-app .tcv-chart-wrap { position: relative; width: 100%; height: 360px; }
+    .tcv-app canvas { width: 100% !important; height: 100% !important; }
+    .tcv-app .tcv-description { margin: .7rem 0 0; color: #555; font-size: .92rem; line-height: 1.5; }
+    .tcv-app .tcv-result-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .75rem; }
+    .tcv-app .tcv-result-item { padding: .8rem; border: 1px solid #d9e2f2; border-radius: 6px; background: #f4f7fc; text-align: center; }
+    .tcv-app .tcv-result-label { display: block; margin-bottom: .25rem; color: #555; font-size: .9rem; }
+    .tcv-app .tcv-result-value { color: #203f73; font-size: 1.12rem; font-weight: 700; }
+    .tcv-app .tcv-decision { grid-column: 1/-1; padding: .9rem; border: 1px solid #d9e2f2; border-radius: 6px; background: #f4f7fc; color: #203f73; text-align: center; font-weight: 700; line-height: 1.55; }
+    .tcv-app input:focus-visible, .tcv-app canvas:focus-visible { outline: 3px solid rgba(63,104,182,.4); outline-offset: 2px; }
+    @media (max-width: 800px) { .tcv-app .tcv-row { grid-template-columns: 1fr; } .tcv-app .tcv-chart-wrap { height: 320px; } }
+    @media (max-width: 560px) { body { padding: .5rem; } .tcv-app .tcv-card-body { padding: .9rem; } .tcv-app .tcv-chart-wrap { height: 280px; } .tcv-app .tcv-result-grid { grid-template-columns: 1fr; } .tcv-app .tcv-decision { grid-column: auto; } }
+  </style>
+</head>
+<body>
+<main class="tcv-app">
+  <div class="tcv-row">
+    <section class="tcv-card" aria-labelledby="tcv-input-heading">
+      <div class="tcv-card-header" id="tcv-input-heading">Input parameters</div>
+      <div class="tcv-card-body">
+        <div class="tcv-group"><label for="tcv-df">Degrees of freedom:</label><input id="tcv-df" type="number" value="10" min="1" max="10000" step="1" aria-describedby="tcv-error"></div>
+        <fieldset><legend>Type of test:</legend>
+          <label class="tcv-radio"><input type="radio" name="tcv-test-type" value="two" checked><span>Two-tailed</span></label>
+          <label class="tcv-radio"><input type="radio" name="tcv-test-type" value="right"><span>One-tailed (right)</span></label>
+          <label class="tcv-radio"><input type="radio" name="tcv-test-type" value="left"><span>One-tailed (left)</span></label>
+        </fieldset>
+        <hr>
+        <div class="tcv-group"><label for="tcv-alpha">Significance level (α):</label><input id="tcv-alpha" type="number" value="0.05" min="0.001" max="0.5" step="0.01" aria-describedby="tcv-error"></div>
+        <div class="tcv-error" id="tcv-error" role="alert" aria-live="assertive"></div>
+      </div>
+    </section>
 
-server <- function(input, output, session) {
-  
-  # Calculate critical value(s)
-  critical_vals <- reactive({
-    req(input$df, input$alpha)
-    
-    if (input$test_type == "two") {
-      # Two-tailed test
-      t_crit <- qt(1 - input$alpha / 2, df = input$df)
-      list(lower = -t_crit, upper = t_crit)
-    } else if (input$test_type == "right") {
-      # One-tailed right test
-      t_crit <- qt(1 - input$alpha, df = input$df)
-      list(upper = t_crit)
-    } else {
-      # One-tailed left test
-      t_crit <- qt(input$alpha, df = input$df)
-      list(lower = t_crit)
-    }
-  })
-  
-  output$critical_value <- renderText({
-    vals <- critical_vals()
-    
-    if (input$test_type == "two") {
-      paste0(
-        "Two-tailed test (α = ", input$alpha, "):\n",
-        "Critical values: t = ±", round(vals$upper, 4), "\n",
-        "Reject H₀ if t < ", round(vals$lower, 4), 
-        " or t > ", round(vals$upper, 4)
-      )
-    } else if (input$test_type == "right") {
-      paste0(
-        "One-tailed test (right, α = ", input$alpha, "):\n",
-        "Critical value: t = ", round(vals$upper, 4), "\n",
-        "Reject H₀ if t > ", round(vals$upper, 4)
-      )
-    } else {
-      paste0(
-        "One-tailed test (left, α = ", input$alpha, "):\n",
-        "Critical value: t = ", round(vals$lower, 4), "\n",
-        "Reject H₀ if t < ", round(vals$lower, 4)
-      )
-    }
-  })
-}
-shinyApp(ui, server)
+    <section class="tcv-card" aria-labelledby="tcv-plot-heading">
+      <div class="tcv-card-header" id="tcv-plot-heading">t-distribution and rejection region</div>
+      <div class="tcv-card-body">
+        <div class="tcv-title" id="tcv-title">Two-tailed test, df = 10, α = 0.05</div>
+        <div class="tcv-chart-wrap"><canvas id="tcv-chart" tabindex="0" role="img" aria-describedby="tcv-description"></canvas></div>
+        <p class="tcv-description" id="tcv-description"></p>
+      </div>
+    </section>
+  </div>
+
+  <section class="tcv-card" aria-labelledby="tcv-results-heading">
+    <div class="tcv-card-header" id="tcv-results-heading">Critical value(s)</div>
+    <div class="tcv-card-body">
+      <div class="tcv-result-grid" role="status" aria-live="polite" aria-atomic="true">
+        <div class="tcv-result-item"><span class="tcv-result-label">Test</span><span class="tcv-result-value" id="tcv-test-name"></span></div>
+        <div class="tcv-result-item"><span class="tcv-result-label">Critical value(s)</span><span class="tcv-result-value" id="tcv-critical-values"></span></div>
+        <div class="tcv-result-item"><span class="tcv-result-label">Tail probability</span><span class="tcv-result-value" id="tcv-tail-probability"></span></div>
+        <div class="tcv-decision" id="tcv-decision-rule"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  "use strict";
+  const root=document.querySelector('.tcv-app');if(!root)return;
+  const dfInput=root.querySelector('#tcv-df'),alphaInput=root.querySelector('#tcv-alpha'),error=root.querySelector('#tcv-error'),title=root.querySelector('#tcv-title'),testName=root.querySelector('#tcv-test-name'),criticalValues=root.querySelector('#tcv-critical-values'),tailProbability=root.querySelector('#tcv-tail-probability'),decisionRule=root.querySelector('#tcv-decision-rule'),description=root.querySelector('#tcv-description'),canvas=root.querySelector('#tcv-chart'),ctx=canvas.getContext('2d');
+  function logGamma(z){const c=[676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<.5)return Math.log(Math.PI)-Math.log(Math.sin(Math.PI*z))-logGamma(1-z);z-=1;let x=.99999999999980993;for(let i=0;i<c.length;i++)x+=c[i]/(z+i+1);const t=z+c.length-.5;return .5*Math.log(2*Math.PI)+(z+.5)*Math.log(t)-t+Math.log(x)}
+  function betaFraction(a,b,x){const max=250,eps=3e-14,tiny=1e-300,qab=a+b,qap=a+1,qam=a-1;let c=1,d=1-qab*x/qap;if(Math.abs(d)<tiny)d=tiny;d=1/d;let h=d;for(let m=1;m<=max;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<tiny)d=tiny;c=1+aa/c;if(Math.abs(c)<tiny)c=tiny;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<tiny)d=tiny;c=1+aa/c;if(Math.abs(c)<tiny)c=tiny;d=1/d;const delta=d*c;h*=delta;if(Math.abs(delta-1)<eps)break}return h}
+  function incompleteBeta(x,a,b){if(x<=0)return 0;if(x>=1)return 1;const front=Math.exp(logGamma(a+b)-logGamma(a)-logGamma(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?front*betaFraction(a,b,x)/a:1-front*betaFraction(b,a,1-x)/b}
+  function tCDF(value,df){if(value===0)return .5;const x=df/(df+value*value),ib=incompleteBeta(x,df/2,.5);return value>0?1-.5*ib:.5*ib}
+  function tPDF(value,df){return Math.exp(logGamma((df+1)/2)-logGamma(df/2)-.5*Math.log(df*Math.PI)-((df+1)/2)*Math.log(1+value*value/df))}
+  function tQuantile(probability,df){if(probability===.5)return 0;if(probability<.5)return-tQuantile(1-probability,df);let lo=0,hi=1;while(tCDF(hi,df)<probability&&hi<1e6)hi*=2;for(let i=0;i<100;i++){const mid=(lo+hi)/2;if(tCDF(mid,df)<probability)lo=mid;else hi=mid}return(lo+hi)/2}
+  function type(){const r=root.querySelector('input[name="tcv-test-type"]:checked');return r?r.value:'two'}
+  function validate(){const df=Number(dfInput.value),alpha=Number(alphaInput.value);let message='';if(!Number.isInteger(df)||df<1||df>10000)message='Degrees of freedom must be a whole number from 1 to 10,000.';else if(!Number.isFinite(alpha)||alpha<.001||alpha>.5)message='Significance level must be from 0.001 to 0.5.';error.textContent=message;dfInput.setAttribute('aria-invalid',message?'true':'false');alphaInput.setAttribute('aria-invalid',message?'true':'false');return message?null:{df,alpha}}
+  function draw(values,result){const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;const dpr=devicePixelRatio||1;canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);const w=r.width,h=r.height,p={l:58,r:20,t:24,b:50},cw=w-p.l-p.r,ch=h-p.t-p.b,maxX=Math.max(4,Math.min(12,Math.abs(result.boundary)*1.6)),minX=-maxX,ymax=tPDF(0,values.df)*1.12,points=900,xs=x=>p.l+(x-minX)/(maxX-minX)*cw,ys=y=>p.t+ch-y/ymax*ch;ctx.clearRect(0,0,w,h);ctx.font='12px Arial';ctx.textAlign='right';ctx.textBaseline='middle';for(let i=0;i<=4;i++){const y=i/4*ymax,py=ys(y);ctx.strokeStyle='#e5e5e5';ctx.beginPath();ctx.moveTo(p.l,py);ctx.lineTo(w-p.r,py);ctx.stroke();ctx.fillStyle='#555';ctx.fillText(y.toFixed(2),p.l-8,py)}function area(a,b){a=Math.max(a,minX);b=Math.min(b,maxX);if(b<=a)return;ctx.beginPath();ctx.moveTo(xs(a),ys(0));for(let i=0;i<=400;i++){const x=a+i/400*(b-a);ctx.lineTo(xs(x),ys(tPDF(x,values.df)))}ctx.lineTo(xs(b),ys(0));ctx.closePath();ctx.fillStyle='rgba(219,67,21,.45)';ctx.fill()}if(result.test==='two'){area(minX,-result.boundary);area(result.boundary,maxX)}else if(result.test==='right')area(result.boundary,maxX);else area(minX,result.lower);ctx.beginPath();for(let i=0;i<=points;i++){const x=minX+i/points*(maxX-minX);i?ctx.lineTo(xs(x),ys(tPDF(x,values.df))):ctx.moveTo(xs(x),ys(tPDF(x,values.df)))}ctx.strokeStyle='#3F68B6';ctx.lineWidth=2.5;ctx.stroke();ctx.save();ctx.setLineDash([6,4]);ctx.strokeStyle='#db4315';ctx.lineWidth=2;const lines=result.test==='two'?[-result.boundary,result.boundary]:[result.test==='right'?result.boundary:result.lower];lines.forEach(x=>{ctx.beginPath();ctx.moveTo(xs(x),ys(0));ctx.lineTo(xs(x),ys(tPDF(x,values.df)));ctx.stroke()});ctx.restore();ctx.strokeStyle='#777';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p.l,p.t);ctx.lineTo(p.l,p.t+ch);ctx.lineTo(w-p.r,p.t+ch);ctx.stroke();ctx.fillStyle='#333';ctx.textAlign='center';ctx.textBaseline='alphabetic';for(let i=0;i<=8;i++){const x=minX+i/8*(maxX-minX);ctx.fillText(x.toFixed(2),xs(x),p.t+ch+20)}ctx.font='13px Arial';ctx.fillText('t value',p.l+cw/2,h-8);ctx.save();ctx.translate(15,p.t+ch/2);ctx.rotate(-Math.PI/2);ctx.fillText('Probability density',0,0);ctx.restore();canvas.setAttribute('aria-label',result.description);description.textContent=result.description}
+  function update(){const values=validate();if(!values){[testName,criticalValues,tailProbability].forEach(o=>o.textContent='Not available');decisionRule.textContent='Enter valid inputs to calculate the critical value.';ctx.clearRect(0,0,canvas.width,canvas.height);return}const test=type();let result;if(test==='two'){const boundary=tQuantile(1-values.alpha/2,values.df);result={test,boundary,name:'Two-tailed',critical:`±${boundary.toFixed(4)}`,tail:(values.alpha/2).toFixed(4)+' in each tail',decision:`Reject H₀ if t < ${(-boundary).toFixed(4)} or t > ${boundary.toFixed(4)}.`,description:`Student t distribution with ${values.df} degrees of freedom. Two rejection regions are shaded, each with probability ${(values.alpha/2).toFixed(4)}. Critical values are minus ${boundary.toFixed(4)} and plus ${boundary.toFixed(4)}.`}}else if(test==='right'){const boundary=tQuantile(1-values.alpha,values.df);result={test,boundary,name:'One-tailed (right)',critical:boundary.toFixed(4),tail:values.alpha.toFixed(4)+' in right tail',decision:`Reject H₀ if t > ${boundary.toFixed(4)}.`,description:`Student t distribution with ${values.df} degrees of freedom. The right rejection region has probability ${values.alpha.toFixed(4)}, with critical value ${boundary.toFixed(4)}.`}}else{const lower=tQuantile(values.alpha,values.df);result={test,lower,boundary:Math.abs(lower),name:'One-tailed (left)',critical:lower.toFixed(4),tail:values.alpha.toFixed(4)+' in left tail',decision:`Reject H₀ if t < ${lower.toFixed(4)}.`,description:`Student t distribution with ${values.df} degrees of freedom. The left rejection region has probability ${values.alpha.toFixed(4)}, with critical value ${lower.toFixed(4)}.`}}title.textContent=`${result.name}, df = ${values.df}, α = ${values.alpha}`;testName.textContent=result.name;criticalValues.textContent=result.critical;tailProbability.textContent=result.tail;decisionRule.textContent=result.decision;draw(values,result)}
+  [dfInput,alphaInput].forEach(i=>i.addEventListener('input',update));root.querySelectorAll('input[name="tcv-test-type"]').forEach(r=>r.addEventListener('change',update));let timer;window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(update,80)});update();
+})();
+</script>
+</body>
+</html>
 
 ```
 
 :::
 
-::: callout-note
+:::{.callout-note}
+
 ## Summary of critical value method
 
 Step 1: Calculate your test statistic
@@ -923,152 +916,126 @@ Step 1: Calculate your test statistic
 Step 2: Calculate critical value
 
 If your test statistic lies outside of $[-t, t]$ then you **reject** $H_0$.
+
 :::
 
 ### Converting the test statistic to a $p$-value
 
 
-::: {.content-visible when-format="html"}
+:::{.content-visible when-format="html"}
 
 ### $p$-value calculator
 
 Use the following calculator to convert your test statistic into a $p$-value. You compare the $p$-value to your level of significance.
 
-```{shinylive-r}
-#| standalone: true
-#| viewerHeight: 730
+```{=html}
 
-library(shiny)
-library(bslib)
-library(ggplot2)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>t-Test p-Value calculator</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 1rem; background: #f5f6f8; color: #222; }
+    .tpv-app { width: 100%; max-width: 1200px; margin: 0 auto; }
+    .tpv-app .tpv-row { display: grid; grid-template-columns: minmax(290px,1fr) minmax(0,2fr); gap: 1rem; align-items: stretch; }
+    .tpv-app .tpv-card { margin-bottom: 1rem; overflow: hidden; background: #fff; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+    .tpv-app .tpv-card-header { padding: .75rem 1rem; color: #fff; background: #3F6BB6; font-weight: 700; line-height: 1.4; }
+    .tpv-app .tpv-card-body { padding: 1rem; }
+    .tpv-app .tpv-group { margin-bottom: 1rem; }
+    .tpv-app label { display: block; margin-bottom: .4rem; font-weight: 600; }
+    .tpv-app input[type="number"] { width: 100%; padding: .58rem .68rem; border: 1px solid #ccc; border-radius: 5px; background: #fff; font-size: 1rem; }
+    .tpv-app fieldset { padding: 0; margin: 0; border: 0; }
+    .tpv-app legend { margin-bottom: .65rem; font-weight: 700; }
+    .tpv-app .tpv-radio { display: flex; align-items: flex-start; gap: .5rem; margin-bottom: .65rem; cursor: pointer; font-weight: 500; line-height: 1.4; }
+    .tpv-app .tpv-radio input { flex: 0 0 auto; width: 17px; height: 17px; margin: .1rem 0 0; accent-color: #3F6BB6; }
+    .tpv-app hr { margin: 1.15rem 0; border: 0; border-top: 1px solid #ddd; }
+    .tpv-app .tpv-help { margin: .6rem 0 0; color: #555; font-size: .92rem; line-height: 1.5; }
+    .tpv-app .tpv-error { min-height: 1.4em; color: #b00020; font-size: .92rem; font-weight: 600; }
+    .tpv-app .tpv-title { margin-bottom: .7rem; text-align: center; font-size: 1.1rem; font-weight: 600; }
+    .tpv-app .tpv-chart-wrap { position: relative; width: 100%; height: 340px; }
+    .tpv-app canvas { width: 100% !important; height: 100% !important; }
+    .tpv-app .tpv-description { margin: .7rem 0 0; color: #555; font-size: .92rem; line-height: 1.5; }
+    .tpv-app .tpv-results { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .75rem; }
+    .tpv-app .tpv-result-item { padding: .8rem; border: 1px solid #d9e2f2; border-radius: 6px; background: #f4f7fc; text-align: center; }
+    .tpv-app .tpv-result-label { display: block; margin-bottom: .25rem; color: #555; font-size: .9rem; }
+    .tpv-app .tpv-result-value { color: #203f73; font-size: 1.12rem; font-weight: 700; }
+    .tpv-app .tpv-result-main { grid-column: 1/-1; padding: 1rem; border: 1px solid #d9e2f2; border-radius: 6px; background: #f4f7fc; color: #203f73; text-align: center; font-size: 1.18rem; font-weight: 700; }
+    .tpv-app input:focus-visible, .tpv-app canvas:focus-visible { outline: 3px solid rgba(63,104,182,.4); outline-offset: 2px; }
+    @media (max-width: 800px) { .tpv-app .tpv-row { grid-template-columns: 1fr; } .tpv-app .tpv-chart-wrap { height: 310px; } }
+    @media (max-width: 560px) { body { padding: .5rem; } .tpv-app .tpv-card-body { padding: .9rem; } .tpv-app .tpv-chart-wrap { height: 270px; } .tpv-app .tpv-results { grid-template-columns: 1fr; } .tpv-app .tpv-result-main { grid-column: auto; } }
+  </style>
+</head>
+<body>
+<main class="tpv-app">
+  <div class="tpv-row">
+    <section class="tpv-card" aria-labelledby="tpv-input-heading">
+      <div class="tpv-card-header" id="tpv-input-heading">Input parameters</div>
+      <div class="tpv-card-body">
+        <div class="tpv-group"><label for="tpv-t-score">t-statistic:</label><input id="tpv-t-score" type="number" value="2.0" step="0.01" aria-describedby="tpv-error"></div>
+        <div class="tpv-group"><label for="tpv-df">Degrees of freedom:</label><input id="tpv-df" type="number" value="20" min="1" max="10000" step="1" aria-describedby="tpv-error"></div>
+        <fieldset><legend>Test type:</legend>
+          <label class="tpv-radio"><input type="radio" name="tpv-test-type" value="two" checked><span>Two-tailed</span></label>
+          <label class="tpv-radio"><input type="radio" name="tpv-test-type" value="upper"><span>One-tailed (upper)</span></label>
+          <label class="tpv-radio"><input type="radio" name="tpv-test-type" value="lower"><span>One-tailed (lower)</span></label>
+        </fieldset>
+        <hr>
+        <p class="tpv-help">Calculates p-values from Student's t-distribution using the selected degrees of freedom.</p>
+        <div class="tpv-error" id="tpv-error" role="alert" aria-live="assertive"></div>
+      </div>
+    </section>
 
-ui <- page_fluid(
-  title = "T-test calculator",
-  
-  layout_columns(
-    col_widths = c(4, 8),
-    
-    # Left column - Input parameters
-    card(
-      card_header("Input parameters"),
-      card_body(
-        numericInput("tscore", "T-statistic", value = 2.0, step = 0.01),
-        numericInput("df", "Degrees of freedom", value = 20, min = 1, step = 1),
-        radioButtons("test_type", "Test type",
-                    choices = list("Two-tailed" = "two",
-                                  "One-tailed (upper)" = "upper",
-                                  "One-tailed (lower)" = "lower"),
-                    selected = "two"),
-        hr(),
-        helpText("This app calculates p-values for t-tests based on the t-distribution with specified degrees of freedom.")
-      )
-    ),
-    
-    # Right column - Graphical representation
-    card(
-      card_header("Graphical representation"),
-      card_body(
-        plotOutput("density_plot", height = "300px")
-      )
-    )
-  ),
-  
-  # Results at the bottom
-  card(
-    card_header("T-test results"),
-    card_body(
-      verbatimTextOutput("pvalue_result")
-    )
-  )
-)
+    <section class="tpv-card" aria-labelledby="tpv-plot-heading">
+      <div class="tpv-card-header" id="tpv-plot-heading">Graphical representation</div>
+      <div class="tpv-card-body">
+        <div class="tpv-title" id="tpv-title">t-distribution (df = 20)</div>
+        <div class="tpv-chart-wrap"><canvas id="tpv-chart" tabindex="0" role="img" aria-describedby="tpv-description"></canvas></div>
+        <p class="tpv-description" id="tpv-description"></p>
+      </div>
+    </section>
+  </div>
 
-server <- function(input, output, session) {
-  
-  # Calculate p-value based on test type
-  p_value <- reactive({
-    t <- input$tscore
-    df <- input$df
-    test <- input$test_type
-    
-    if (test == "two") {
-      p <- 2 * pt(-abs(t), df = df)
-      result <- paste0("Two-tailed p-value: ", round(p, 4))
-    } else if (test == "upper") {
-      p <- pt(t, df = df, lower.tail = FALSE)
-      result <- paste0("Upper-tailed p-value: ", round(p, 4))
-    } else if (test == "lower") {
-      p <- pt(t, df = df, lower.tail = TRUE)
-      result <- paste0("Lower-tailed p-value: ", round(p, 4))
-    }
-    
-    return(list(p = p, result = result, test = test))
-  })
-  
-  # Display p-value
-  output$pvalue_result <- renderText({
-    p_value()$result
-  })
-  
-  # Create density plot
-  output$density_plot <- renderPlot({
-    t <- input$tscore
-    df <- input$df
-    test <- p_value()$test
-    
-    # Generate x values for t-distribution
-    x <- seq(-4, 4, length.out = 1000)
-    y <- dt(x, df = df)
-    df_data <- data.frame(x = x, y = y)
-    
-    # Base plot
-    p <- ggplot(df_data, aes(x = x, y = y)) +
-      geom_line() +
-      labs(x = "T-statistic", y = "Density", 
-           title = paste("T-distribution (df =", df, ")")) +
-      theme_minimal() +
-      theme(panel.grid.minor = element_blank()) +
-      geom_vline(xintercept = 0, linetype = "dashed", alpha = 0.5)
-    
-    # Add shaded area based on test type, using #3F6BB6 as the color
-    if (test == "two") {
-      # Two-tailed test: shade both tails
-      if (t > 0) {
-        p <- p + 
-          geom_area(data = subset(df_data, x >= t), aes(x = x, y = y), fill = "#3F6BB6", alpha = 0.5) +
-          geom_area(data = subset(df_data, x <= -t), aes(x = x, y = y), fill = "#3F6BB6", alpha = 0.5) +
-          geom_vline(xintercept = t, color = "#3F6BB6") +
-          geom_vline(xintercept = -t, color = "#3F6BB6")
-      } else {
-        p <- p + 
-          geom_area(data = subset(df_data, x <= t), aes(x = x, y = y), fill = "#3F6BB6", alpha = 0.5) +
-          geom_area(data = subset(df_data, x >= -t), aes(x = x, y = y), fill = "#3F6BB6", alpha = 0.5) +
-          geom_vline(xintercept = t, color = "#3F6BB6") +
-          geom_vline(xintercept = -t, color = "#3F6BB6")
-      }
-    } else if (test == "upper") {
-      # Upper-tailed test: shade area above t
-      p <- p + 
-        geom_area(data = subset(df_data, x >= t), aes(x = x, y = y), fill = "#3F6BB6", alpha = 0.5) +
-        geom_vline(xintercept = t, color = "#3F6BB6")
-    } else if (test == "lower") {
-      # Lower-tailed test: shade area below t
-      p <- p + 
-        geom_area(data = subset(df_data, x <= t), aes(x = x, y = y), fill = "#3F6BB6", alpha = 0.5) +
-        geom_vline(xintercept = t, color = "#3F6BB6")
-    }
-    
-    return(p)
-  })
-}
-
-shinyApp(ui, server)
+  <section class="tpv-card" aria-labelledby="tpv-results-heading">
+    <div class="tpv-card-header" id="tpv-results-heading">t-Test results</div>
+    <div class="tpv-card-body">
+      <div class="tpv-results" role="status" aria-live="polite" aria-atomic="true">
+        <div class="tpv-result-main" id="tpv-main-result"></div>
+        <div class="tpv-result-item"><span class="tpv-result-label">Test</span><span class="tpv-result-value" id="tpv-test-name"></span></div>
+        <div class="tpv-result-item"><span class="tpv-result-label">t-statistic</span><span class="tpv-result-value" id="tpv-t-value"></span></div>
+        <div class="tpv-result-item"><span class="tpv-result-label">Degrees of freedom</span><span class="tpv-result-value" id="tpv-df-value"></span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  "use strict";
+  const root=document.querySelector('.tpv-app');if(!root)return;
+  const tInput=root.querySelector('#tpv-t-score'),dfInput=root.querySelector('#tpv-df'),error=root.querySelector('#tpv-error'),title=root.querySelector('#tpv-title'),mainResult=root.querySelector('#tpv-main-result'),testName=root.querySelector('#tpv-test-name'),tValue=root.querySelector('#tpv-t-value'),dfValue=root.querySelector('#tpv-df-value'),description=root.querySelector('#tpv-description'),canvas=root.querySelector('#tpv-chart'),ctx=canvas.getContext('2d');
+  function logGamma(z){const c=[676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<.5)return Math.log(Math.PI)-Math.log(Math.sin(Math.PI*z))-logGamma(1-z);z-=1;let x=.99999999999980993;for(let i=0;i<c.length;i++)x+=c[i]/(z+i+1);const q=z+c.length-.5;return .5*Math.log(2*Math.PI)+(z+.5)*Math.log(q)-q+Math.log(x)}
+  function betaFraction(a,b,x){const max=250,eps=3e-14,tiny=1e-300,qab=a+b,qap=a+1,qam=a-1;let c=1,d=1-qab*x/qap;if(Math.abs(d)<tiny)d=tiny;d=1/d;let h=d;for(let m=1;m<=max;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<tiny)d=tiny;c=1+aa/c;if(Math.abs(c)<tiny)c=tiny;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<tiny)d=tiny;c=1+aa/c;if(Math.abs(c)<tiny)c=tiny;d=1/d;const delta=d*c;h*=delta;if(Math.abs(delta-1)<eps)break}return h}
+  function incompleteBeta(x,a,b){if(x<=0)return 0;if(x>=1)return 1;const front=Math.exp(logGamma(a+b)-logGamma(a)-logGamma(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?front*betaFraction(a,b,x)/a:1-front*betaFraction(b,a,1-x)/b}
+  function cdf(value,df){if(value===0)return .5;const x=df/(df+value*value),ib=incompleteBeta(x,df/2,.5);return value>0?1-.5*ib:.5*ib}
+  function pdf(value,df){return Math.exp(logGamma((df+1)/2)-logGamma(df/2)-.5*Math.log(df*Math.PI)-((df+1)/2)*Math.log(1+value*value/df))}
+  function type(){const selected=root.querySelector('input[name="tpv-test-type"]:checked');return selected?selected.value:'two'}
+  function validate(){const t=Number(tInput.value),df=Number(dfInput.value);let message='';if(!Number.isFinite(t))message='Enter a valid t-statistic.';else if(!Number.isInteger(df)||df<1||df>10000)message='Degrees of freedom must be a whole number from 1 to 10,000.';error.textContent=message;tInput.setAttribute('aria-invalid',message&&!Number.isFinite(t)?'true':'false');dfInput.setAttribute('aria-invalid',message&&(!Number.isInteger(df)||df<1||df>10000)?'true':'false');return message?null:{t,df}}
+  function draw(values,result){const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;const dpr=devicePixelRatio||1;canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);const w=r.width,h=r.height,p={l:58,r:20,t:24,b:50},cw=w-p.l-p.r,ch=h-p.t-p.b,boundary=Math.abs(values.t),maxX=Math.max(4,Math.min(15,boundary*1.5+1)),minX=-maxX,ymax=pdf(0,values.df)*1.12,points=900,xs=x=>p.l+(x-minX)/(maxX-minX)*cw,ys=y=>p.t+ch-y/ymax*ch;ctx.clearRect(0,0,w,h);ctx.font='12px Arial';ctx.textAlign='right';ctx.textBaseline='middle';for(let i=0;i<=4;i++){const y=i/4*ymax,py=ys(y);ctx.strokeStyle='#e5e5e5';ctx.beginPath();ctx.moveTo(p.l,py);ctx.lineTo(w-p.r,py);ctx.stroke();ctx.fillStyle='#555';ctx.fillText(y.toFixed(2),p.l-8,py)}function area(a,b){a=Math.max(a,minX);b=Math.min(b,maxX);if(b<=a)return;ctx.beginPath();ctx.moveTo(xs(a),ys(0));for(let i=0;i<=400;i++){const x=a+i/400*(b-a);ctx.lineTo(xs(x),ys(pdf(x,values.df)))}ctx.lineTo(xs(b),ys(0));ctx.closePath();ctx.fillStyle='rgba(63,104,182,.55)';ctx.fill()}if(result.test==='two'){area(minX,-boundary);area(boundary,maxX)}else if(result.test==='upper')area(values.t,maxX);else area(minX,values.t);ctx.beginPath();for(let i=0;i<=points;i++){const x=minX+i/points*(maxX-minX);i?ctx.lineTo(xs(x),ys(pdf(x,values.df))):ctx.moveTo(xs(x),ys(pdf(x,values.df)))}ctx.strokeStyle='#222';ctx.lineWidth=2.2;ctx.stroke();ctx.save();ctx.setLineDash([6,4]);ctx.strokeStyle='#3F6BB6';ctx.lineWidth=2;const lines=result.test==='two'?[-boundary,boundary]:[values.t];lines.forEach(x=>{if(x>=minX&&x<=maxX){ctx.beginPath();ctx.moveTo(xs(x),ys(0));ctx.lineTo(xs(x),ys(pdf(x,values.df)));ctx.stroke()}});ctx.restore();ctx.save();ctx.setLineDash([4,4]);ctx.strokeStyle='#888';ctx.beginPath();ctx.moveTo(xs(0),p.t);ctx.lineTo(xs(0),p.t+ch);ctx.stroke();ctx.restore();ctx.strokeStyle='#777';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p.l,p.t);ctx.lineTo(p.l,p.t+ch);ctx.lineTo(w-p.r,p.t+ch);ctx.stroke();ctx.fillStyle='#333';ctx.textAlign='center';ctx.textBaseline='alphabetic';for(let i=0;i<=8;i++){const x=minX+i/8*(maxX-minX);ctx.fillText(x.toFixed(2),xs(x),p.t+ch+20)}ctx.font='13px Arial';ctx.fillText('t-statistic',p.l+cw/2,h-8);ctx.save();ctx.translate(15,p.t+ch/2);ctx.rotate(-Math.PI/2);ctx.fillText('Density',0,0);ctx.restore();canvas.setAttribute('aria-label',result.description);description.textContent=result.description}
+  function update(){const values=validate();if(!values){mainResult.textContent='Enter valid inputs to calculate the p-value.';[testName,tValue,dfValue].forEach(o=>o.textContent='Not available');ctx.clearRect(0,0,canvas.width,canvas.height);return}const test=type();let probability,name;if(test==='two'){probability=2*cdf(-Math.abs(values.t),values.df);name='Two-tailed'}else if(test==='upper'){probability=1-cdf(values.t,values.df);name='Upper-tailed'}else{probability=cdf(values.t,values.df);name='Lower-tailed'}probability=Math.max(0,Math.min(1,probability));const result={test,probability,name,description:`Student t distribution with ${values.df} degrees of freedom. The ${name.toLowerCase()} p-value for t equal to ${values.t.toFixed(4)} is ${probability.toFixed(6)}. The blue shaded area represents the p-value.`};title.textContent=`t-distribution (df = ${values.df})`;mainResult.textContent=`${name} p-value: ${probability.toFixed(4)}`;testName.textContent=name;tValue.textContent=values.t.toFixed(4);dfValue.textContent=values.df;draw(values,result)}
+  [tInput,dfInput].forEach(i=>i.addEventListener('input',update));root.querySelectorAll('input[name="tpv-test-type"]').forEach(r=>r.addEventListener('change',update));let timer;window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(update,80)});update();
+})();
+</script>
+</body>
+</html>
 
 ```
 
 :::
 
 
-::: callout-note
+:::{.callout-note}
+
 ## Summary of $p$-value method
 
 Step 1: Calculate your test statistic.
@@ -1077,7 +1044,8 @@ Step 2: Convert to a $p$-value.
 
 Step 3: Compare $p$-value to the level of significance.
 
-If your test statistic **less** than your $p$-value then you **reject** $H_0$.
+If your test statistic is **less** than your $p$-value then you **reject** $H_0$.
+
 :::
 
 ## Step 6: Summarize your findings in context
@@ -1088,19 +1056,22 @@ For example, in the example where Cantor's Confectionery were testing whether th
 
 "There is sufficient evidence to reject $H_0$ meaning there is significant evidence to suggest that the average weight of an Easter egg produced by Cantor's Confectionery differs significantly from the market average."
 
-::: callout-warning
-## Suggests does not mean total certainty
+:::{.callout-warning}
+
+## 'Suggests' does not mean total certainty
 
 In your concluding statement, do not state the results as $100\%$ certain. The results of the test suggests a likelihood so make sure to use the phrases:
 
 -   "There is enough evidence to suggest..."
 
 -   "There is not enough evidence to suggest..."
+
 :::
 
 # Worked examples
 
-::: {.callout-note appearance="simple"}
+:::{.callout-note appearance="simple"}
+
 ## Example 13
 
 Cantor's Confectionery want to perform a $t$-test, at $5\%$ significance level, to see whether their famous chocolate swirls weigh, on average, the same as the market average of $5.12$ grams. The take a sample of $25$ swirls with average weight of $4.22$ grams and sample standard deviation of $1.23$ grams.
@@ -1164,7 +1135,8 @@ so $H_0$ is rejected.
 There is enough evidence to reject $H_0$ meaning there is sufficient evidence to suggest that the average weight of a chocolate swirl produced by Cantor's Confectionery differs significantly from the market average.
 :::
 
-::: {.callout-note appearance="simple"}
+:::{.callout-note appearance="simple"}
+
 ## Example 14
 
 Lovelace's Lollies decide to test whether their chocolate swirls weigh more, on average, than the chocolate swirls made by Cantor's Confectionery. They decide to also use a $5\%$ significance level. They use a computer to produce the following summary statistics:
@@ -1221,16 +1193,19 @@ so $H_0$ cannot be rejected.
 **Step 6: Summarize findings in context**
 
 There is not enough evidence to reject $H_0$ meaning there is insufficient evidence to suggest that the average weight of a chocolate swirl produced by Lovelace's Lollies is greater than those produced by Cantor's Confectionery.
+
 :::
 
 # Quick check problems {.unnumbered}
 
 <!-- add facility for webexercises to work on html -->
 
-::: {.content-visible when-format="html"}
+::::{.content-visible when-format="html"}
+
 <!-- add facility to check answers at end rather than one at a time -->
 
-::: {.webex-check .webex-box data-topic="ITHT1"}
+:::{.webex-check .webex-box data-topic="ITTT1"}
+
 1.  Which of the following is an appropriate null hypothesis for a one-sample $t$-test?
 
 <!-- -->
@@ -1243,21 +1218,24 @@ There is not enough evidence to reject $H_0$ meaning there is insufficient evide
 
 Answer: `r mcq(c("a", "b", answer = "c"))`.
 
-2.  What is the *rule of thumb* sample size for a $t$-test?
+2.  What is the generally accepted sample size $t$-test?
 
 Answer: `r fitb("30")`.
 
 3.  What test would you use to compare means when you have two samples and your data is independent, with different variances?
 
-Answer:`r mcq(c(answer = "Welch's t-test", "Student's t-test"))`.
+Answer: `r mcq(c(answer = "Welch's t-test", "Student's t-test"))`.
 
 4.  You are performing a one-sample $t$-test with $H_0:\mu = 10$. Do you perform a Student's $t$-test or a Welch's $t$-test?
 
-Answer:`r mcq(c("Welch's $t$-test", answer = "Student's $t$-test"))`.
-:::
+Answer: `r mcq(c("Welch's $t$-test", answer = "Student's $t$-test"))`.
+
 :::
 
-::: {.content-hidden when-format="html"}
+::::
+
+:::{.content-hidden when-format="html"}
+
 1.  Which of the following is an appropriate null hypothesis for a one-sample $t$-test?
 
 <!-- -->
@@ -1275,16 +1253,17 @@ Answer:`r mcq(c("Welch's $t$-test", answer = "Student's $t$-test"))`.
 3.  What test would you use to compare means when you have two samples and your data is independent, with different variances?
 
 4.  You are performing a one-sample $t$-test with $H_0:\mu = 10$. Do you perform a Student's $t$-test or a Welch's $t$-test?
+
 :::
 
 # Further reading {.unnumbered}
 
 [For more questions on the subject, please go to Questions: Introduction to t-testing.](../questions/qs-introtottesting.qmd)
 
-\[For more information on other types of testing, see Guide: More on statistical testing\]
+[For more information on other types of testing, see Guide: More on statistical testing.]
 
 ## Version history {.unnumbered}
 
-v1.0: initial version created 21/01 by Millie Harris as part of a University of St Andrews VIP project.
+v1.0: initial version created 05/26 by Millie Harris as part of a University of St Andrews VIP project.
 
 [This work is licensed under CC BY-NC-SA 4.0.](https://creativecommons.org/licenses/by-nc-sa/4.0/?ref=chooser-v1)
